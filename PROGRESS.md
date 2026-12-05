@@ -3,7 +3,7 @@
 Resume here in any new session. Read CLAUDE.md first.
 
 ## Current phase
-Phase 0 — Check setup (done, pending quiz)
+Phase 1 — Reality check (starting)
 
 ## Done
 - CLAUDE.md, PROGRESS.md, BACKLOG.md created.
@@ -17,6 +17,7 @@ Phase 0 — Check setup (done, pending quiz)
 - Later: enrollment gate at end of Phase 6 (see decisions).
 
 ## Decisions made
+- Phase-end quizzes turned off by owner.
 - Apple enrollment deferred until the product has been used (owner decision, coach disagreed on timing; cost: Phase 7 blocked until approval, late-found identity issues).
 - Enroll as individual vs organization: still undecided.
 - Expo and RevenueCat accounts: not needed until Phase 7; Expo Go needs no account.
