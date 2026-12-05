@@ -3,7 +3,7 @@
 Resume here in any new session. Read CLAUDE.md first.
 
 ## Current phase
-Phase 2 — Name and scaffold (Phase 1 skipped by owner choice, recorded in MARKET_NOTES.md)
+Phase 2 — Name and scaffold (code done; iPhone Expo Go check pending owner)
 
 ## Done
 - CLAUDE.md, PROGRESS.md, BACKLOG.md created.
@@ -11,7 +11,17 @@ Phase 2 — Name and scaffold (Phase 1 skipped by owner choice, recorded in MARK
 - Owner's iPhone: iPhone 17, latest iOS.
 - Cloud sandbox checked (NOT the owner's machine): Node v22.23.5, npm 10.9.9, git 2.43.0, Linux.
 
+## Phase 2 results (verified in cloud container)
+- Expo SDK 58.1.1 (npm latest), React Native 0.88.1, expo-router 58, TypeScript 6. Node requirement ^22.13 OK (Mac has 22.23.4).
+- npm test: 3 passed. npm run lint: exit 0. npm run typecheck: exit 0. Static web export OK; headless Chromium render showed the home text with no console errors.
+- NOT verified: running on the owner's iPhone in Expo Go.
+- `npx expo install` is blocked in the cloud sandbox network; versions were taken from node_modules/expo/bundledNativeModules.json. On the Mac use `npx expo install` for new packages.
+- Codename: turnaround. Final name picked before the enrollment gate (ShiftRhythm is taken on the App Store). No bundle identifier set yet (needs the final name).
+- Owner workflow: coach writes all code in the cloud session; owner pulls on Mac to run, and deploys the web build.
+
 ## Next
+- Owner: run on Mac + Expo Go and confirm the screen (README has the commands).
+- Phase 3: schedule engine + tests.
 - Revisit willingness-to-pay question with real people before the enrollment gate.
 - Phase 2: name + scaffold, Expo Go on iPhone, check Expo Node requirement and expo-sqlite web support in current docs first.
 - Later: enrollment gate at end of Phase 6 (see decisions).
