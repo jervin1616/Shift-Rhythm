@@ -5,3 +5,5 @@ export { buildTimeline, groupByDay, nextSleep } from './plan';
 export type { NextSleep } from './plan';
 export { addDays, toLocalDate, weekdayOf } from './dates';
 export { formatClock, wrapMinutes } from './time';
+export { addClockMinutes, formatClock12, formatDuration } from './clock';
+export { addDays as addCalendarDays } from './dates';

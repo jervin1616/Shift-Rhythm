@@ -1,20 +1,34 @@
-import { StyleSheet, Text, useColorScheme, View } from 'react-native';
+import { Redirect } from 'expo-router';
+import { ActivityIndicator, View } from 'react-native';
 
-// Placeholder home screen. Real screens arrive in Phase 4 and 5.
-export default function Index() {
-  const dark = useColorScheme() === 'dark';
+import { Body, Button, Notice, Screen, Title } from '../components/ui';
+import { PlanPreview } from '../components/PlanPreview';
+import { useApp } from '../state/AppProvider';
+import { useColors } from '../theme/colors';
+
+// Temporary home. The real Today and Week screens replace this in Phase 5.
+export default function Home() {
+  const { loading, appState, loadError, resetAppState } = useApp();
+  const c = useColors();
+
+  if (loading) {
+    return (
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: c.bg }}>
+        <ActivityIndicator accessibilityLabel="Loading" size="large" color={c.primary} />
+      </View>
+    );
+  }
+  if (!appState) return <Redirect href="/onboarding" />;
+
   return (
-    <View style={[styles.container, { backgroundColor: dark ? '#0B0F1A' : '#FFFFFF' }]}>
-      <Text style={[styles.title, { color: dark ? '#F2F4F8' : '#101828' }]}>turnaround</Text>
-      <Text style={[styles.sub, { color: dark ? '#A9B1C3' : '#475467' }]}>
-        Scaffold is running. Planning tool, not medical advice.
-      </Text>
-    </View>
+    <Screen
+      footer={<Button kind="secondary" label="Redo setup" hint="Clears your saved schedule" onPress={() => void resetAppState()} />}
+    >
+      <Title>Your plan</Title>
+      {loadError ? <Body muted>{loadError}</Body> : null}
+      <Body muted>Temporary view. The Today and Week screens come next.</Body>
+      <PlanPreview input={{ pattern: appState.pattern, prefs: appState.prefs }} days={7} />
+      <Notice>Planning tool, not medical advice.</Notice>
+    </Screen>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
-  title: { fontSize: 36, fontWeight: '700' },
-  sub: { fontSize: 18, marginTop: 12, textAlign: 'center' },
-});

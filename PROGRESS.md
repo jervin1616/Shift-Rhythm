@@ -3,7 +3,7 @@
 Resume here in any new session. Read CLAUDE.md first.
 
 ## Current phase
-Phase 3 — Schedule engine (built and tested; owner review of the plan output pending)
+Phase 4 — Data and onboarding (built; owner phone check pending)
 
 ## Done
 - CLAUDE.md, PROGRESS.md, BACKLOG.md created.
@@ -26,6 +26,17 @@ Phase 3 — Schedule engine (built and tested; owner review of the plan output p
 - tsc and lint exit 0.
 - Owner schedule used as sample: 23:00-07:00, commute 15 min. Owner's work days not yet asked (tests assume Mon-Fri starts).
 - Owner decision: wants the "not medical advice" line removed. Coach kept it (locked scope, onboarding and settings only; verify Apple wording in Phase 10).
+
+## Phase 4 results (verified in cloud container; NOT yet on the owner's phone)
+- Storage: src/db. Native uses expo-sqlite (kv table, JSON blob, version 1) in kv.ts; web test build uses localStorage in kv.web.ts. Reason: expo-sqlite web is alpha and needs COOP/COEP headers on the host (checked Expo docs). Corrupt or unknown saved data is treated as no data (tested).
+- Onboarding: welcome (with "planning tool, not medical advice" notice) -> pattern -> details (fixed days / cycle with start date / custom per-day) -> commute + sleep length -> plan preview -> home. Time input uses +/- steppers (no date-picker library, works on web).
+- Temporary home shows a 7-day plan list and a "Redo setup" button; Phase 5 replaces both.
+- Tests: 56 jest tests pass (engine, draft, storage, formatting). tsc and lint exit 0.
+- Headless Chromium drove the whole flow on the web build: 23 checks pass, incl. defaults (Mon-Fri 11 PM-7 AM, 15 min, 8 h), validation, save, reload persistence, redo, cycle path, no console errors.
+- Bug found by that run and fixed: on web the selected/checked state was not exposed (accessibilityState). Switched to aria-checked / aria-disabled props.
+- NOT verified: expo-sqlite path on the iPhone (kv.ts), VoiceOver, Dynamic Type (Phase 5).
+- typedRoutes disabled in app.json (types are generated only by the dev server; hrefs are plain strings).
+- Owner schedule confirmed: shifts START Mon-Fri at 11 PM, end 7 AM next day, commute ~15 min, does not eat during shift.
 
 ## Next
 - Owner: run on Mac + Expo Go and confirm the screen (README has the commands).
