@@ -35,4 +35,4 @@ Status of the three Phase 1 checks: (a) partial, (b) not done, (c) not done. Own
 - (c) Ask 3+ coworkers: "Would you pay about $25 a year for an app that plans sleep, caffeine and meals around your shifts?" Record answers verbatim.
 
 ## Owner findings
-(empty)
+- 2026-12-05 owner report: coworkers do not use any app to help with night shift. (Count asked and the pay question not yet recorded.)
