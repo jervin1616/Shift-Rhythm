@@ -3,7 +3,7 @@
 Resume here in any new session. Read CLAUDE.md first.
 
 ## Current phase
-Phase 2 — Name and scaffold (code done; iPhone Expo Go check pending owner)
+Phase 3 — Schedule engine (Phase 2 done: owner confirmed app opens in Expo Go via tunnel)
 
 ## Done
 - CLAUDE.md, PROGRESS.md, BACKLOG.md created.
@@ -16,7 +16,7 @@ Phase 2 — Name and scaffold (code done; iPhone Expo Go check pending owner)
 - npm test: 3 passed. npm run lint: exit 0. npm run typecheck: exit 0. Static web export OK; headless Chromium render showed the home text with no console errors.
 - Fix after owner's Mac install showed peer-dependency warnings: moved jest and @types/jest to 30 (jest-expo 58 is built on Jest 30). ESLint stays on 9: ESLint 10 crashes eslint-plugin-react inside eslint-config-expo. npm may still print an ESLint 9 'no longer supported' notice; harmless. Clean `npm ci` here shows no ERESOLVE warnings.
 - Correction: `expo start --tunnel` on SDK 58 requires a logged-in (free) Expo account (`npx expo login`). Same-Wi-Fi Expo Go needs no account. "simctl" error on Mac is harmless (no Xcode).
-- NOT verified: running on the owner's iPhone in Expo Go.
+- Owner reported "im in the app" on iPhone via Expo Go tunnel (screen text not independently confirmed).
 - `npx expo install` is blocked in the cloud sandbox network; versions were taken from node_modules/expo/bundledNativeModules.json. On the Mac use `npx expo install` for new packages.
 - Codename: turnaround. Final name picked before the enrollment gate (ShiftRhythm is taken on the App Store). No bundle identifier set yet (needs the final name).
 - Owner workflow: coach writes all code in the cloud session; owner pulls on Mac to run, and deploys the web build.
