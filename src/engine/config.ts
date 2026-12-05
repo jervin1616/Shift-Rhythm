@@ -60,3 +60,54 @@ export const PHASES = { preShiftWindowMin: 360 };
 export function resolvePrefs(overrides?: Partial<Prefs>): Prefs {
   return { ...DEFAULT_PREFS, ...overrides };
 }
+
+/** Adaptation: when and how the coach suggests ONE change. */
+export const ADAPT = {
+  minCheckIns: 3,
+  windowCheckIns: 7,
+  /** Average wake time this far from the plan triggers a sleep-length suggestion. */
+  wakeDriftMin: 30,
+  /** Average sleep quality (1-5) at or below this triggers an earlier caffeine cutoff. */
+  lowQuality: 2.5,
+  cutoffStepMin: 60,
+  maxCutoffMin: 600,
+  minSleepMin: 300,
+  maxSleepMin: 660,
+  maxSleepStepMin: 120,
+  roundMin: 15,
+};
+
+/** Reminders: local notifications. */
+export const REMINDERS = {
+  maxPerDay: 6,
+  horizonDays: 7,
+  hydrationAfterShiftStartMin: 120,
+  sunglassesBeforeShiftEndMin: 5,
+  /** Manual daylight window (no location permission). User-adjustable. */
+  defaultSunrise: '07:00',
+  defaultSunset: '17:30',
+  /** Sunglasses are suggested when the drive home starts within this window of daylight. */
+  sunglassesSunriseLeadMin: 30,
+  /** Highest priority first, used when more than maxPerDay would fire on one day. */
+  priority: ['sleep_start', 'leave', 'caffeine_cutoff', 'wind_down', 'pre_shift_meal', 'shift_meal', 'sunglasses', 'hydration'] as const,
+};
+
+/** Weekend task list. */
+export const TASKS = {
+  defaultDurationMin: 60,
+  durationChoicesMin: [30, 60, 90, 120],
+  /** Do not propose a time sooner than this after waking. */
+  afterWakeMin: 30,
+  /** Gap kept around other tasks and before wind-down. */
+  padMin: 15,
+  horizonDays: 14,
+  maxCandidates: 10,
+  roundMin: 15,
+  starter: [
+    { title: 'Sleep-schedule prep', durationMin: 30 },
+    { title: 'Groceries', durationMin: 60 },
+    { title: 'Laundry', durationMin: 60 },
+    { title: 'Appointments', durationMin: 60 },
+    { title: 'Something social', durationMin: 120 },
+  ],
+};
