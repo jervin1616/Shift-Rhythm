@@ -3,7 +3,7 @@
 Resume here in any new session. Read CLAUDE.md first.
 
 ## Current phase
-Phase 1 — Reality check (starting)
+Phase 1 — Reality check (coach research done, owner checks (a)(b)(c) pending)
 
 ## Done
 - CLAUDE.md, PROGRESS.md, BACKLOG.md created.
@@ -20,6 +20,7 @@ Phase 1 — Reality check (starting)
 - Phase-end quizzes turned off by owner.
 - Apple enrollment deferred until the product has been used (owner decision, coach disagreed on timing; cost: Phase 7 blocked until approval, late-found identity issues).
 - Enroll as individual vs organization: still undecided.
+- Working name ShiftRhythm is already an App Store app; rename in Phase 2.
 - Expo and RevenueCat accounts: not needed until Phase 7; Expo Go needs no account.
 
 ## Open questions
