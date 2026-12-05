@@ -15,3 +15,6 @@ Nothing here is built before launch unless it blocks launch.
 - Meals during the shift itself
 - Warning when back-to-back shifts leave too little time for the planned sleep
 - Flip direction override (earlier / later) instead of always the shorter way
+
+## Requested by owner 2026-12-05 (after Phase 4 phone test)
+- Appointments, meetings and other recurring tasks on the timeline, with sleep and flip plan working around them. NOT in locked v1 scope, does not block launch. Likely first post-launch feature. Design note: model them as "busy blocks" the engine must not place sleep over; needs its own storage table and a conflict rule.
