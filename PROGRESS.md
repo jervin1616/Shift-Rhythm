@@ -15,11 +15,6 @@ Phase 0 — Check setup (done, pending quiz)
 - Phase 1: reality check (free).
 - Phase 2: name + scaffold, Expo Go on iPhone, check Expo Node requirement and expo-sqlite web support in current docs first.
 - Later: enrollment gate at end of Phase 6 (see decisions).
-- Old list below is superseded where it conflicts:
-- Confirm owner's own computer OS and tools (Node, git, npm) — needed for running Expo locally.
-- Confirm owner has an iPhone for testing (model + iOS version).
-- Start Apple Developer Program enrollment (approval can take days).
-- Create Expo and RevenueCat accounts.
 
 ## Decisions made
 - Apple enrollment deferred until the product has been used (owner decision, coach disagreed on timing; cost: Phase 7 blocked until approval, late-found identity issues).
@@ -27,4 +22,5 @@ Phase 0 — Check setup (done, pending quiz)
 - Expo and RevenueCat accounts: not needed until Phase 7; Expo Go needs no account.
 
 ## Open questions
-- Owner's OS and whether they will develop in this cloud session or on their own computer.
+- Where to run the build: owner's Mac (Expo Go needs the dev server on the Mac; this cloud container cannot reach the phone easily).
+- Individual vs organization enrollment (decide at the enrollment gate).
