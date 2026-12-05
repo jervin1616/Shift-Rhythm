@@ -66,6 +66,14 @@ Coach build (see COACH_SPEC.md): stages 1-8 BUILT in the cloud and tested in a b
 - Settings: edit schedule (opens setup pre-filled), adjustable defaults, meal toggles, reminders, disclaimer, privacy/support placeholders, delete all data. Saved data from older builds still loads (new fields default).
 - Known limits: reminders cannot react to events and go stale if the app is not opened for about a week; privacy and support links are placeholders until URLs exist; no RevenueCat or paywall yet (needs Apple enrollment).
 
+## UI redesign (owner chose concept 1 Feed + checklist from concept 3, strong dark mode; 2026-12-05)
+- Feed layout: top bar with app name, rounded cards on a gray (light) or near-black (dark) page, icon tab bar, pill buttons, switches and inline steppers in Settings, round checkbox task cards, "What do you need to do?" composer.
+- Now tab: hero card (phase chip, big countdown, then-line), suggestion/check-in/reminder cards, "Your day" checklist (green check done, ringed dot next, outline later), tasks bar.
+- Dark mode: Settings > Appearance (System / Dark / Light). Palette in src/theme/palette.ts; a jest test checks every text/background pair meets WCAG AA 4.5:1 in both modes. Softer off-white text in dark.
+- Added dependency @expo/vector-icons (bundled with Expo Go).
+- Weekend tasks: each task now gets its own time (no two the same), 8 AM-10 PM window, max 2 per day.
+- Verified: 175 jest tests, tsc, lint, 21 browser checks, dark and light screenshots of every tab. NOT yet seen on the iPhone.
+
 ## Next
 - Owner: pull, run on iPhone via Expo Go, report what is wrong or confusing (README has commands). Specifically test: Now tab, check-in, reminders permission prompt and one real reminder, Days off plan vs your real weekend, a task suggestion.
 - Phase 5b: Week view (calendar-style), Days off (flip planner with adjustable hours per day), Settings (edit schedule and every adjustable default, privacy/support links placeholders, disclaimer). Then VoiceOver and Dynamic Type check.

@@ -1,14 +1,15 @@
+import { Ionicons } from '@expo/vector-icons';
 import { useMemo, useState } from 'react';
-import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { TASKS, formatDuration, starterTasks, suggestAll, toLocalDate } from '../engine';
 import type { Task } from '../engine';
 import { formatDateShort, formatTime } from '../format/plan';
 import { useApp } from '../state/AppProvider';
 import { useColors } from '../theme/colors';
-import { Body, Button, Card, Stepper } from './ui';
+import { Body, Button, Card, Chip, IconBadge } from './ui';
 
-const when = (d: Date) => `${formatDateShort(toLocalDate(d))}, ${formatTime(d)}`;
+const when = (d: Date) => `${formatDateShort(toLocalDate(d))} · ${formatTime(d)}`;
 
 export function TasksPanel() {
   const { appState, updateAppState } = useApp();
@@ -39,75 +40,128 @@ export function TasksPanel() {
 
   return (
     <View style={{ gap: 12 }}>
-      <Body muted>
-        Add what you want to get done. The coach suggests a time on a day off when you are awake, never over sleep or work. You choose.
-      </Body>
+      <Card>
+        <View style={styles.row}>
+          <IconBadge name="add" />
+          <TextInput
+            accessibilityLabel="Task name"
+            value={title}
+            onChangeText={setTitle}
+            placeholder="What do you need to do?"
+            placeholderTextColor={c.muted}
+            style={[styles.input, { color: c.text, backgroundColor: c.surface2 }]}
+            onSubmitEditing={add}
+            returnKeyType="done"
+          />
+        </View>
+        {title.trim() ? (
+          <>
+            <Text style={[styles.small, { color: c.muted }]}>How long?</Text>
+            <View style={styles.chips}>
+              {[...TASKS.durationChoicesMin, 180].map((m) => (
+                <Pressable
+                  key={m}
+                  accessibilityRole="radio"
+                  accessibilityLabel={`Length ${formatDuration(m)}`}
+                  aria-checked={duration === m}
+                  onPress={() => setDuration(m)}
+                  style={[styles.pick, { backgroundColor: duration === m ? c.primary : c.surface2 }]}
+                >
+                  <Text style={[styles.pickText, { color: duration === m ? c.onPrimary : c.text }]}>{formatDuration(m)}</Text>
+                </Pressable>
+              ))}
+            </View>
+            <Button label="Add task" onPress={add} />
+          </>
+        ) : null}
+      </Card>
 
       {tasks.length === 0 ? (
-        <Button kind="secondary" label="Add starter tasks" hint="Five common weekend tasks you can edit or remove" onPress={() => void save(starterTasks())} />
+        <Card>
+          <Body muted>Add what you want to get done. The coach suggests a time on a day off when you are awake, never over sleep or work. You choose.</Body>
+          <Button kind="secondary" label="Add starter tasks" icon="list" hint="Five common weekend tasks you can edit or remove" onPress={() => void save(starterTasks())} />
+        </Card>
       ) : null}
 
       {open.map((t) => {
         const suggested = t.scheduledAt ? null : suggestions[t.id] ?? null;
-        const len = t.durationMin ? formatDuration(t.durationMin) : 'no set length';
+        const len = t.durationMin ? formatDuration(t.durationMin) : 'No set length';
         return (
           <Card key={t.id} label={`${t.title}, ${len}. ${t.scheduledAt ? `Planned ${when(new Date(t.scheduledAt))}` : suggested ? `Suggested ${when(suggested)}` : 'No time found'}`}>
-            <Text style={[styles.title, { color: c.text }]}>{t.title}</Text>
-            <Text style={[styles.sub, { color: c.muted }]}>{len}</Text>
+            <View style={styles.row}>
+              <Pressable
+                accessibilityRole="checkbox"
+                accessibilityLabel={`Mark ${t.title} done`}
+                aria-checked={false}
+                onPress={() => void patch(t.id, { done: true })}
+                hitSlop={8}
+              >
+                <Ionicons name="ellipse-outline" size={30} color={c.muted} />
+              </Pressable>
+              <View style={{ flex: 1, gap: 4 }}>
+                <Text style={[styles.title, { color: c.text }]}>{t.title}</Text>
+                <Chip label={len} icon="time-outline" />
+              </View>
+            </View>
             {t.scheduledAt ? (
               <>
-                <Text style={[styles.when, { color: c.text }]}>Planned: {when(new Date(t.scheduledAt))}</Text>
-                <Button label="Done" onPress={() => void patch(t.id, { done: true })} />
-                <Button kind="secondary" label="Unschedule" onPress={() => void patch(t.id, { scheduledAt: null })} />
+                <View style={styles.whenRow}>
+                  <Ionicons name="calendar" size={18} color={c.success} />
+                  <Text style={[styles.when, { color: c.text }]}>Planned: {when(new Date(t.scheduledAt))}</Text>
+                </View>
+                <View style={styles.actions}>
+                  <Button kind="secondary" label="Unschedule" onPress={() => void patch(t.id, { scheduledAt: null })} />
+                  <Button kind="quiet" label="Remove" onPress={() => void save(tasks.filter((x) => x.id !== t.id))} />
+                </View>
               </>
             ) : suggested ? (
               <>
-                <Text style={[styles.when, { color: c.text }]}>Suggested: {when(suggested)}</Text>
-                <Button label="Use this time" onPress={() => void patch(t.id, { scheduledAt: suggested.toISOString() })} />
-                <Button kind="secondary" label="Another time" onPress={() => void patch(t.id, { skipCount: t.skipCount + 1 })} />
-                <Button kind="secondary" label="Mark done" onPress={() => void patch(t.id, { done: true })} />
+                <View style={styles.whenRow}>
+                  <Ionicons name="sparkles" size={18} color={c.primary} />
+                  <Text style={[styles.when, { color: c.text }]}>Suggested: {when(suggested)}</Text>
+                </View>
+                <View style={styles.actions}>
+                  <View style={{ flex: 1 }}><Button label="Use this time" onPress={() => void patch(t.id, { scheduledAt: suggested.toISOString() })} /></View>
+                  <View style={{ flex: 1 }}><Button kind="secondary" label="Another time" onPress={() => void patch(t.id, { skipCount: t.skipCount + 1 })} /></View>
+                </View>
+                <Button kind="quiet" label="Remove" onPress={() => void save(tasks.filter((x) => x.id !== t.id))} />
               </>
             ) : (
-              <Text style={[styles.sub, { color: c.muted }]}>No free time found in the next two weeks.</Text>
+              <>
+                <Text style={[styles.small, { color: c.muted }]}>No free time found in the next two weeks.</Text>
+                <Button kind="quiet" label="Remove" onPress={() => void save(tasks.filter((x) => x.id !== t.id))} />
+              </>
             )}
-            <Button kind="secondary" label="Remove" onPress={() => void save(tasks.filter((x) => x.id !== t.id))} />
           </Card>
         );
       })}
 
       {done.length ? (
-        <Body muted>Done: {done.map((t) => t.title).join(', ')}</Body>
+        <Card>
+          <Text style={[styles.small, { color: c.muted }]}>Done ({done.length})</Text>
+          {done.map((t) => (
+            <View key={t.id} style={styles.row}>
+              <Ionicons name="checkmark-circle" size={24} color={c.success} />
+              <Text style={[styles.doneText, { color: c.muted }]}>{t.title}</Text>
+            </View>
+          ))}
+          <Button kind="quiet" label="Clear done tasks" onPress={() => void save(tasks.filter((t) => !t.done))} />
+        </Card>
       ) : null}
-      {done.length ? <Button kind="secondary" label="Clear done tasks" onPress={() => void save(tasks.filter((t) => !t.done))} /> : null}
-
-      <Card>
-        <Text style={[styles.title, { color: c.text }]}>Add a task</Text>
-        <TextInput
-          accessibilityLabel="Task name"
-          value={title}
-          onChangeText={setTitle}
-          placeholder="For example: pick up prescription"
-          placeholderTextColor={c.muted}
-          style={[styles.input, { color: c.text, borderColor: c.border, backgroundColor: c.bg }]}
-          onSubmitEditing={add}
-          returnKeyType="done"
-        />
-        <Stepper
-          label="Length"
-          valueText={formatDuration(duration)}
-          decDisabled={duration <= 15}
-          onDec={() => setDuration(duration - 15)}
-          onInc={() => setDuration(duration + 15)}
-        />
-        <Button label="Add task" disabled={!title.trim()} onPress={add} />
-      </Card>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  title: { fontSize: 20, fontWeight: '800' },
-  sub: { fontSize: 16 },
-  when: { fontSize: 18, fontWeight: '700' },
-  input: { minHeight: 52, borderRadius: 12, borderWidth: 1, paddingHorizontal: 12, fontSize: 18 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  input: { flex: 1, minWidth: 0, minHeight: 48, borderRadius: 24, paddingHorizontal: 16, fontSize: 17 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  pick: { minHeight: 44, borderRadius: 22, paddingHorizontal: 16, alignItems: 'center', justifyContent: 'center' },
+  pickText: { fontSize: 16, fontWeight: '700' },
+  title: { fontSize: 19, fontWeight: '800' },
+  small: { fontSize: 15, fontWeight: '600' },
+  whenRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  when: { fontSize: 17, fontWeight: '700', flex: 1 },
+  actions: { flexDirection: 'row', gap: 8, alignItems: 'center' },
+  doneText: { fontSize: 17, textDecorationLine: 'line-through' },
 });

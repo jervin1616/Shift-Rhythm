@@ -3,7 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { ScrollViewInstance } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { Button } from '../../components/ui';
+import { AppHeader, Button } from '../../components/ui';
 import { DayTimeline, HOUR_HEIGHT } from '../../components/DayTimeline';
 import { addCalendarDays, buildTimeline, eventsOverlappingDay, nextSleep, toLocalDate } from '../../engine';
 import { formatCountdown } from '../../format/dayLayout';
@@ -59,6 +59,7 @@ export default function Today() {
 
   return (
     <SafeAreaView style={[styles.screen, { backgroundColor: c.bg }]} edges={['top']}>
+      <AppHeader title="Day" />
       <View style={styles.header}>
         <View style={styles.headRow}>
           <Pressable accessibilityRole="button" accessibilityLabel="Previous day" onPress={() => setViewDate(addCalendarDays(viewDate, -1))} style={[styles.chev, { backgroundColor: c.surface, borderColor: c.border }]}>
@@ -108,9 +109,9 @@ const styles = StyleSheet.create({
   header: { paddingHorizontal: 16, paddingTop: 8, gap: 10 },
   headRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   heading: { fontSize: 22, fontWeight: '800', flex: 1, textAlign: 'center' },
-  chev: { width: 52, height: 52, borderRadius: 14, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  chev: { width: 48, height: 48, borderRadius: 24, borderWidth: 0, alignItems: 'center', justifyContent: 'center' },
   chevText: { fontSize: 32, fontWeight: '700', marginTop: -4 },
-  card: { borderRadius: 14, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 10, gap: 0 },
+  card: { borderRadius: 16, paddingHorizontal: 14, paddingVertical: 10, gap: 0 },
   cardLabel: { fontSize: 15, fontWeight: '700' },
   cardValue: { fontSize: 26, fontWeight: '800' },
   cardSub: { fontSize: 16 },

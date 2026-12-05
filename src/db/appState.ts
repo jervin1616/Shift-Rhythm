@@ -14,13 +14,15 @@ export interface AppState {
   suggestions: Suggestion[];
   tasks: Task[];
   reminders: ReminderSettings;
+  appearance: 'system' | 'light' | 'dark';
 }
 
-export const EMPTY_EXTRAS: Pick<AppState, 'checkins' | 'suggestions' | 'tasks' | 'reminders'> = {
+export const EMPTY_EXTRAS: Pick<AppState, 'checkins' | 'suggestions' | 'tasks' | 'reminders' | 'appearance'> = {
   checkins: [],
   suggestions: [],
   tasks: [],
   reminders: DEFAULT_REMINDER_SETTINGS,
+  appearance: 'system',
 };
 
 const CLOCK = /^([01]?\d|2[0-3]):[0-5]\d$/;
@@ -145,6 +147,7 @@ export function parseAppState(raw: string | null): AppState | null {
     suggestions: listOf(data.suggestions, isSuggestion),
     tasks: listOf(data.tasks, isTask),
     reminders: cleanReminders(data.reminders),
+    appearance: data.appearance === 'light' || data.appearance === 'dark' ? data.appearance : 'system',
   };
 }
 

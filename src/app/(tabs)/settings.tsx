@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 
-import { Body, Button, Card, Notice, Screen, Section, Stepper, TimeStepper, Title, Toggle } from '../../components/ui';
+import { Body, Button, Card, Group, Notice, Section, Segmented, Stepper, TabScreen, TimeStepper, Toggle } from '../../components/ui';
 import { REMINDER_LABEL, formatDuration, resolvePrefs, toLocalDate } from '../../engine';
 import type { Prefs, ReminderType } from '../../engine';
 import { notificationsSupported, requestReminderPermission } from '../../notifications/notify';
@@ -49,45 +49,67 @@ export default function Settings() {
   };
 
   return (
-    <Screen>
-      <Title>Settings</Title>
+    <TabScreen title="Settings">
+      <Section>Appearance</Section>
+      <Card>
+        <Segmented
+          label="Appearance"
+          value={appState.appearance}
+          onChange={(v) => void updateAppState({ appearance: v })}
+          options={[
+            { value: 'system', label: 'System' },
+            { value: 'dark', label: 'Dark' },
+            { value: 'light', label: 'Light' },
+          ]}
+        />
+        <Body muted>System follows your phone setting. Dark is easiest on the eyes for night use.</Body>
+      </Card>
 
       <Section>Schedule</Section>
-      <Button kind="secondary" label="Edit schedule" hint="Change shift days, times, commute and sleep" onPress={editSchedule} />
+      <Card>
+        <Body muted>Shift days and times, commute, and sleep length.</Body>
+        <Button kind="secondary" label="Edit schedule" icon="create-outline" hint="Change shift days, times, commute and sleep" onPress={editSchedule} />
+      </Card>
 
       <Section>Adjustable defaults</Section>
       <Body muted>These start as suggested defaults. Change any of them.</Body>
-      {NUMS.map((n) => (
-        <Stepper
-          key={n.key}
-          label={n.label}
-          valueText={formatDuration(prefs[n.key])}
-          decDisabled={prefs[n.key] <= n.min}
-          incDisabled={prefs[n.key] >= n.max}
-          onDec={() => set({ [n.key]: Math.max(n.min, prefs[n.key] - n.step) })}
-          onInc={() => set({ [n.key]: Math.min(n.max, prefs[n.key] + n.step) })}
-        />
-      ))}
-      {MEALS.map((m) => (
-        <Toggle key={m.key} label={m.label} value={prefs[m.key] as boolean} onChange={(v) => set({ [m.key]: v })} />
-      ))}
+      <Group>
+        {NUMS.map((n) => (
+          <Stepper
+            key={n.key}
+            label={n.label}
+            valueText={formatDuration(prefs[n.key])}
+            decDisabled={prefs[n.key] <= n.min}
+            incDisabled={prefs[n.key] >= n.max}
+            onDec={() => set({ [n.key]: Math.max(n.min, prefs[n.key] - n.step) })}
+            onInc={() => set({ [n.key]: Math.min(n.max, prefs[n.key] + n.step) })}
+          />
+        ))}
+      </Group>
+      <Group>
+        {MEALS.map((m) => (
+          <Toggle key={m.key} label={m.label} value={prefs[m.key] as boolean} onChange={(v) => set({ [m.key]: v })} />
+        ))}
+      </Group>
       <Body muted>Days off settings are on the Days off tab.</Body>
 
       <Section>Reminders</Section>
       {notificationsSupported ? (
         <>
-          <Toggle label="Reminders" value={rem.enabled} onChange={(v) => void setReminders(v)} detail="Local only. Nothing leaves your phone. Quiet while you are scheduled to sleep." />
+          <Group>
+            <Toggle label="Reminders" value={rem.enabled} onChange={(v) => void setReminders(v)} detail="Local only. Quiet while you are scheduled to sleep." />
+            {rem.enabled
+              ? (Object.keys(rem.types) as ReminderType[]).map((k) => (
+                  <Toggle key={k} label={REMINDER_LABEL[k]} value={rem.types[k]} onChange={(v) => void updateAppState({ reminders: { ...rem, types: { ...rem.types, [k]: v } } })} />
+                ))
+              : null}
+          </Group>
           {denied ? <Body muted>Notifications are off for this app. Turn them on in your phone settings, then try again.</Body> : null}
-          {rem.enabled
-            ? (Object.keys(rem.types) as ReminderType[]).map((k) => (
-                <Toggle key={k} label={REMINDER_LABEL[k]} value={rem.types[k]} onChange={(v) => void updateAppState({ reminders: { ...rem, types: { ...rem.types, [k]: v } } })} />
-              ))
-            : null}
           {rem.enabled && rem.types.sunglasses ? (
-            <>
-              <TimeStepper label="Sunrise (adjustable default)" value={rem.sunrise} onChange={(v) => void updateAppState({ reminders: { ...rem, sunrise: v } })} />
-              <TimeStepper label="Sunset (adjustable default)" value={rem.sunset} onChange={(v) => void updateAppState({ reminders: { ...rem, sunset: v } })} />
-            </>
+            <Group>
+              <TimeStepper label="Sunrise" value={rem.sunrise} onChange={(v) => void updateAppState({ reminders: { ...rem, sunrise: v } })} />
+              <TimeStepper label="Sunset" value={rem.sunset} onChange={(v) => void updateAppState({ reminders: { ...rem, sunset: v } })} />
+            </Group>
           ) : null}
           <Body muted>Reminders are scheduled ahead for about a week. Open the app every few days so they stay current.</Body>
         </>
@@ -106,14 +128,14 @@ export default function Settings() {
 
       <Section>Your data</Section>
       {confirmReset ? (
-        <>
+        <Card>
           <Body>This deletes your schedule, check-ins and tasks from this phone.</Body>
           <Button label="Yes, delete everything" onPress={() => void resetAppState()} />
           <Button kind="secondary" label="Cancel" onPress={() => setConfirmReset(false)} />
-        </>
+        </Card>
       ) : (
         <Button kind="secondary" label="Delete all my data" onPress={() => setConfirmReset(true)} />
       )}
-    </Screen>
+    </TabScreen>
   );
 }

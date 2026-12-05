@@ -1,13 +1,19 @@
+import { Ionicons } from '@expo/vector-icons';
 import { Redirect, Tabs } from 'expo-router';
-import { Text } from 'react-native';
-import type { ColorValue } from 'react-native';
+import type { ComponentProps } from 'react';
 
 import { useApp } from '../../state/AppProvider';
 import { useColors } from '../../theme/colors';
 
-function TabLabel({ label, focused, color }: { label: string; focused: boolean; color: ColorValue }) {
-  return <Text style={{ color, fontSize: 14, fontWeight: focused ? '800' : '600', marginBottom: 6 }}>{label}</Text>;
-}
+type Icon = ComponentProps<typeof Ionicons>['name'];
+
+const TABS: { name: string; title: string; on: Icon; off: Icon }[] = [
+  { name: 'now', title: 'Now', on: 'flash', off: 'flash-outline' },
+  { name: 'today', title: 'Day', on: 'today', off: 'today-outline' },
+  { name: 'week', title: 'Week', on: 'calendar', off: 'calendar-outline' },
+  { name: 'flip', title: 'Days off', on: 'moon', off: 'moon-outline' },
+  { name: 'settings', title: 'Settings', on: 'settings', off: 'settings-outline' },
+];
 
 export default function TabsLayout() {
   const { loading, appState } = useApp();
@@ -19,15 +25,22 @@ export default function TabsLayout() {
         headerShown: false,
         tabBarActiveTintColor: c.primary,
         tabBarInactiveTintColor: c.muted,
-        tabBarStyle: { backgroundColor: c.bg, borderTopColor: c.border, height: 64 },
-        tabBarIconStyle: { display: 'none' },
+        tabBarStyle: { backgroundColor: c.tabBar, borderTopColor: c.border, height: 68, paddingTop: 6 },
+        tabBarLabelStyle: { fontSize: 12, fontWeight: '700', marginBottom: 6 },
       }}
     >
-      <Tabs.Screen name="now" options={{ title: 'Now', tabBarLabel: (p) => <TabLabel label="Now" {...p} /> }} />
-      <Tabs.Screen name="today" options={{ title: 'Day', tabBarLabel: (p) => <TabLabel label="Day" {...p} /> }} />
-      <Tabs.Screen name="week" options={{ title: 'Week', tabBarLabel: (p) => <TabLabel label="Week" {...p} /> }} />
-      <Tabs.Screen name="flip" options={{ title: 'Days off', tabBarLabel: (p) => <TabLabel label="Days off" {...p} /> }} />
-      <Tabs.Screen name="settings" options={{ title: 'Settings', tabBarLabel: (p) => <TabLabel label="Settings" {...p} /> }} />
+      {TABS.map((t) => (
+        <Tabs.Screen
+          key={t.name}
+          name={t.name}
+          options={{
+            title: t.title,
+            tabBarLabel: t.title,
+            tabBarAccessibilityLabel: t.title,
+            tabBarIcon: ({ focused, color }) => <Ionicons name={focused ? t.on : t.off} size={24} color={String(color)} />,
+          }}
+        />
+      ))}
     </Tabs>
   );
 }

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import type { DimensionValue } from 'react-native';
 
-import { Body, Card, Notice, Screen, Section, Title } from '../../components/ui';
+import { Body, Card, Notice, Section, TabScreen } from '../../components/ui';
 import { addCalendarDays, eventsOverlappingDay, toLocalDate, weeklySummary } from '../../engine';
 import type { PlanEvent } from '../../engine';
 import { formatDateShort, formatTimeCompact } from '../../format/plan';
@@ -31,7 +31,7 @@ function DayRow({ date, events, today }: { date: string; events: PlanEvent[]; to
     <View
       accessible
       accessibilityLabel={`${formatDateShort(date)}. ${spoken || 'Nothing planned'}`}
-      style={[styles.row, { borderColor: today ? c.primary : c.border, backgroundColor: c.surface }]}
+      style={[styles.row, { borderColor: today ? c.primary : 'transparent', backgroundColor: c.surface }]}
     >
       <Text style={[styles.dayName, { color: c.text }]}>{formatDateShort(date)}{today ? '  (today)' : ''}</Text>
       <View style={[styles.bar, { backgroundColor: c.bg, borderColor: c.border }]}>
@@ -92,8 +92,7 @@ export default function Week() {
   if (!appState) return null;
 
   return (
-    <Screen>
-      <Title>Week</Title>
+    <TabScreen title="Week">
       <Section>Last 7 days</Section>
       {summary ? (
         <Card label="Weekly summary">
@@ -112,7 +111,7 @@ export default function Week() {
         <DayRow key={d.date} date={d.date} events={d.events} today={d.date === today} />
       ))}
       <Notice>Suggested schedule. Planning tool, not medical advice. Talk to a doctor about persistent sleep problems.</Notice>
-    </Screen>
+    </TabScreen>
   );
 }
 

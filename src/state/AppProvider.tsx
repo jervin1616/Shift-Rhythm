@@ -88,3 +88,9 @@ export function useApp(): AppContextValue {
   if (!ctx) throw new Error('useApp must be used inside AppProvider');
   return ctx;
 }
+
+/** Appearance setting that works outside the provider too (returns 'system'). */
+export function useAppearance(): 'system' | 'light' | 'dark' {
+  const ctx = useContext(AppContext);
+  return ctx?.appState?.appearance ?? 'system';
+}
