@@ -23,7 +23,8 @@ export default function TabsLayout() {
         tabBarIconStyle: { display: 'none' },
       }}
     >
-      <Tabs.Screen name="today" options={{ title: 'Today', tabBarLabel: (p) => <TabLabel label="Today" {...p} /> }} />
+      <Tabs.Screen name="now" options={{ title: 'Now', tabBarLabel: (p) => <TabLabel label="Now" {...p} /> }} />
+      <Tabs.Screen name="today" options={{ title: 'Day', tabBarLabel: (p) => <TabLabel label="Day" {...p} /> }} />
       <Tabs.Screen name="week" options={{ title: 'Week', tabBarLabel: (p) => <TabLabel label="Week" {...p} /> }} />
       <Tabs.Screen name="flip" options={{ title: 'Days off', tabBarLabel: (p) => <TabLabel label="Days off" {...p} /> }} />
       <Tabs.Screen name="settings" options={{ title: 'Settings', tabBarLabel: (p) => <TabLabel label="Settings" {...p} /> }} />

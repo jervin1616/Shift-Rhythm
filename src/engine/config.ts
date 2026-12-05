@@ -35,6 +35,12 @@ export const DEFAULT_PREFS: Prefs = {
   postShiftSnackOn: true,
   flipMinutesPerDay: 120,
   normalSleepStart: '23:00',
+  offDayStyle: 'nocturnal',
+  offNightSleepStart: '04:00',
+  lastOffNightSleepStart: '05:00',
+  napOn: true,
+  napMin: 90,
+  napEndBeforeLeaveMin: 90,
 };
 
 /** Starting values for a new user in onboarding. */

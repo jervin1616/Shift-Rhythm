@@ -75,3 +75,4 @@ Coach build (see COACH_SPEC.md): stage 1 rules engine DONE; next stage 2 Now/Nex
 
 ## Owner weekend pattern recorded (2026-12-05)
 See COACH_SPEC.md "Owner's real weekend pattern". Stage 7 must model stay-nocturnal off nights. Next: stage 2 Now/Next screen (countdown headline big, phase small label above).
+- Stage 8 (weekend task list, small) added PRE-launch, owner approved.

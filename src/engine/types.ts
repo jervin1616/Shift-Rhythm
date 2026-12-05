@@ -51,10 +51,21 @@ export interface Prefs {
   preShiftMealOn: boolean;
   shiftMealOn: boolean;
   postShiftSnackOn: boolean;
-  /** Day-off flip: how far the sleep start moves each day. Replaced by the transition engine in stage 7. */
+  /** 'flip' style: how far the sleep start moves each day. */
   flipMinutesPerDay: number;
-  /** Day-off flip target sleep start, 'HH:MM'. */
+  /** 'flip' style: target sleep start, 'HH:MM'. */
   normalSleepStart: string;
+  /** How days off are planned after night shifts: stay nocturnal (late sleep) or gradually flip toward the day. */
+  offDayStyle: 'nocturnal' | 'flip';
+  /** 'nocturnal' style: sleep start on each off night, 'HH:MM' (the morning after that night). */
+  offNightSleepStart: string;
+  /** 'nocturnal' style: sleep start on the last off night before going back to work, 'HH:MM'. */
+  lastOffNightSleepStart: string;
+  /** Short nap before the first night shift after days off. */
+  napOn: boolean;
+  napMin: number;
+  /** The nap ends this long before leaving for work. */
+  napEndBeforeLeaveMin: number;
 }
 
 export type EventKind =
@@ -67,7 +78,8 @@ export type EventKind =
   | 'first_meal'
   | 'pre_shift_meal'
   | 'shift_meal'
-  | 'post_shift_snack';
+  | 'post_shift_snack'
+  | 'task';
 
 export interface PlanEvent {
   kind: EventKind;
@@ -76,7 +88,7 @@ export interface PlanEvent {
   end?: Date;
   label: string;
   /** For sleep events: 'anchor' follows the shift rule, 'flip' is a day-off step. */
-  sleepType?: 'anchor' | 'flip';
+  sleepType?: 'anchor' | 'flip' | 'nap';
 }
 
 export interface PlanInput {

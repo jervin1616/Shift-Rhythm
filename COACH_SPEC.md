@@ -45,3 +45,6 @@ Shifts start Mon–Fri 11 PM, end 7 AM. Off nights: Sat and Sun. Owner calls it 
 Engine (old flip chain) says Sat 9:45 AM, Sun 7:45 AM, Mon 5:45 AM, all 8 h. Sat and Mon starts roughly match; Sun is ~4 h too early; wake times and lengths differ.
 Implication: off-night sleep must be modeled as a "stay nocturnal" style (late anchor sleep, variable length, long sleep before first night back), not a fixed 2 h/day step. Style should be a setting; this is the owner's default.
 Open: Sun 4 AM is a ~7 h advance versus Sat's 11 AM start. Works only because Sat's sleep is short (split day).
+
+## Scope addition (owner-approved 2026-12-05): small weekend task list, PRE-launch
+Stage 8, after the transition engine. Task = title + optional length (min) + done flag. Coach proposes a time inside an awake window on an off day, never over sleep, wind-down or first-night-back nap; user accepts, moves or dismisses; never silent. Starter list (editable): sleep-schedule prep, groceries, laundry, appointments, something social. NOT included: recurring tasks, calendar sync, appointments with fixed times (BACKLOG). Sleep length is an adjustable default, not fixed (owner: "it depends").

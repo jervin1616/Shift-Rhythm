@@ -1,6 +1,6 @@
 import { buildTimeline, groupByDay, nextSleep, shiftOn } from '..';
 import type { ShiftPattern } from '..';
-import { FOUR_ON_THREE_OFF, NIGHTS_MON_FRI, TEST_PREFS, fmt, of, sleepStarts } from '../test-helpers';
+import { FLIP_PREFS, FOUR_ON_THREE_OFF, NIGHTS_MON_FRI, TEST_PREFS, fmt, of, sleepStarts } from '../test-helpers';
 
 test('tests run in the fixed America/New_York zone', () => {
   expect(process.env.TZ).toBe('America/New_York');
@@ -80,7 +80,7 @@ describe('4 on 3 off cycle (start date Mon 2026-01-05)', () => {
 describe('day-off flip', () => {
   const pattern = FOUR_ON_THREE_OFF;
   it('steps sleep start earlier by 2h per day toward 23:00 (default)', () => {
-    const starts = sleepStarts(buildTimeline({ pattern, prefs: TEST_PREFS }, '2026-01-09', 4));
+    const starts = sleepStarts(buildTimeline({ pattern, prefs: FLIP_PREFS }, '2026-01-09', 4));
     expect(starts).toEqual([
       '2026-01-09 07:45', // after last night shift
       '2026-01-10 05:45',
@@ -89,12 +89,12 @@ describe('day-off flip', () => {
     ]);
   });
   it('marks those later blocks as flip steps', () => {
-    const sleeps = of(buildTimeline({ pattern, prefs: TEST_PREFS }, '2026-01-09', 4), 'sleep');
+    const sleeps = of(buildTimeline({ pattern, prefs: FLIP_PREFS }, '2026-01-09', 4), 'sleep');
     expect(sleeps.map((s) => s.sleepType)).toEqual(['anchor', 'flip', 'flip', 'flip']);
   });
   it('honors an adjustable flip speed (3h per day, stops at target)', () => {
     const starts = sleepStarts(
-      buildTimeline({ pattern, prefs: { ...TEST_PREFS, flipMinutesPerDay: 180 } }, '2026-01-09', 4),
+      buildTimeline({ pattern, prefs: { ...FLIP_PREFS, flipMinutesPerDay: 180 } }, '2026-01-09', 4),
     );
     expect(starts).toEqual([
       '2026-01-09 07:45', '2026-01-10 04:45', '2026-01-11 01:45', '2026-01-11 23:00',
@@ -109,7 +109,7 @@ describe('day-off flip', () => {
     expect(sleeps.every((s) => s.sleepType === 'anchor')).toBe(true);
   });
   it('flips over a Mon-Fri weekend: Sat anchor, then 2h earlier each day', () => {
-    const starts = sleepStarts(buildTimeline({ pattern: NIGHTS_MON_FRI, prefs: TEST_PREFS }, '2026-01-10', 3));
+    const starts = sleepStarts(buildTimeline({ pattern: NIGHTS_MON_FRI, prefs: FLIP_PREFS }, '2026-01-10', 3));
     expect(starts).toEqual(['2026-01-10 07:45', '2026-01-11 05:45', '2026-01-12 03:45']);
   });
   it('moves toward 23:00 later when that is the shorter way', () => {

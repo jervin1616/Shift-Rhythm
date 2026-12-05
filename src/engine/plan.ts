@@ -9,7 +9,7 @@ const CONTEXT_DAYS = 21;
 export interface SleepBlock {
   start: Date;
   end: Date;
-  type: 'anchor' | 'flip';
+  type: 'anchor' | 'flip' | 'nap';
   /** When the person gets home (night-shift sleep only). Wind-down never starts before it. */
   arrival?: Date;
   /** When the wind-down reminder window starts. */
@@ -68,6 +68,54 @@ function nextFlipStart(prev: Date, targetMin: number, step: number): Date {
   return atMinutes(toLocalDate(prev), prevMin + 1440 + move);
 }
 
+/**
+ * Stay-nocturnal days off (after a night shift): each off night ends with sleep at a
+ * late fixed clock time, the last one before going back at its own time, plus a short
+ * nap before the first night back. Wall-clock anchored (daylight saving safe).
+ */
+function offNightBlocks(prev: Shift, next: Shift, anchor: SleepBlock, prefs: Prefs): SleepBlock[] {
+  const nextLeave = leaveTime(next, prefs);
+  const limit = isNightShift(next)
+    ? plusMin(nextLeave, -prefs.wakeBufferMin)
+    : new Date(next.start.getTime() - (prefs.sleepLengthMin + 60) * MIN);
+  const at = (d: LocalDate, clock: string) => atMinutes(d, parseClock(clock));
+  const dates: LocalDate[] = [];
+  for (let d = addDays(toLocalDate(prev.end), 1), n = 0; d <= next.date && n < 30; d = addDays(d, 1), n++) dates.push(d);
+
+  const starts: Date[] = [];
+  let floor = anchor.end.getTime() + 120 * MIN;
+  for (const d of dates) {
+    const start = at(d, prefs.offNightSleepStart);
+    if (start.getTime() < floor || start >= next.start) continue;
+    if (plusMin(start, prefs.sleepLengthMin) > limit) continue;
+    starts.push(start);
+    floor = plusMin(start, prefs.sleepLengthMin).getTime() + 120 * MIN;
+  }
+  if (starts.length) {
+    const lastDate = toLocalDate(starts[starts.length - 1]);
+    const late = at(lastDate, prefs.lastOffNightSleepStart);
+    const before = starts.length > 1 ? plusMin(starts[starts.length - 2], prefs.sleepLengthMin).getTime() + 120 * MIN : anchor.end.getTime() + 120 * MIN;
+    if (late.getTime() >= before && late < next.start && plusMin(late, prefs.sleepLengthMin) <= limit) {
+      starts[starts.length - 1] = late;
+    }
+  }
+  const blocks = starts.map((s) => makeBlock(s, prefs, 'flip'));
+
+  if (prefs.napOn && starts.length && isNightShift(next)) {
+    const napStart = plusMin(nextLeave, -(prefs.napEndBeforeLeaveMin + prefs.napMin));
+    const lastEnd = blocks[blocks.length - 1].end;
+    if (napStart.getTime() >= lastEnd.getTime() + 120 * MIN) {
+      blocks.push({
+        start: napStart,
+        end: plusMin(napStart, prefs.napMin),
+        type: 'nap',
+        windDownStart: napStart,
+      });
+    }
+  }
+  return blocks;
+}
+
 function buildBlocks(shifts: Shift[], prefs: Prefs): SleepBlock[] {
   const blocks: SleepBlock[] = [];
   const target = parseClock(prefs.normalSleepStart);
@@ -76,6 +124,10 @@ function buildBlocks(shifts: Shift[], prefs: Prefs): SleepBlock[] {
 
   for (let i = 0; i < shifts.length - 1; i++) {
     const next = shifts[i + 1];
+    if (prefs.offDayStyle === 'nocturnal' && isNightShift(shifts[i])) {
+      offNightBlocks(shifts[i], next, anchors[i], prefs).forEach((b) => blocks.push(b));
+      continue;
+    }
     const limit = isNightShift(next)
       ? plusMin(leaveTime(next, prefs), -prefs.wakeBufferMin)
       : anchors[i + 1].start;
@@ -114,6 +166,11 @@ export function buildTimeline(input: PlanInput, from: LocalDate, days: number): 
   // Per sleep block: sleep, wake, wind-down, caffeine cutoff, first meal.
   const firstMeal = new Map<number, PlanEvent>();
   blocks.forEach((b, i) => {
+    if (b.type === 'nap') {
+      events.push({ kind: 'sleep', start: b.start, end: b.end, label: 'Nap', sleepType: 'nap' });
+      events.push({ kind: 'wake', start: b.end, label: 'Nap ends' });
+      return;
+    }
     events.push({ kind: 'sleep', start: b.start, end: b.end, label: 'Sleep', sleepType: b.type });
     events.push({ kind: 'wake', start: b.end, label: 'Wake up' });
     events.push({ kind: 'wind_down', start: b.windDownStart, label: 'Wind down' });
@@ -143,7 +200,7 @@ export function buildTimeline(input: PlanInput, from: LocalDate, days: number): 
       // The wake this meal belongs to: the last sleep block ending before leaving.
       let wakeIndex = -1;
       blocks.forEach((b, i) => {
-        if (b.end <= leave) wakeIndex = i;
+        if (b.type !== 'nap' && b.end <= leave) wakeIndex = i;
       });
       // Skip when it would fall in or before sleep.
       if (wakeIndex >= 0 && at >= blocks[wakeIndex].end) {

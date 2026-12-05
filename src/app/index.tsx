@@ -15,5 +15,5 @@ export default function Gate() {
       </View>
     );
   }
-  return <Redirect href={appState ? '/today' : '/onboarding'} />;
+  return <Redirect href={appState ? '/now' : '/onboarding'} />;
 }

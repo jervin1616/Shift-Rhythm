@@ -28,3 +28,5 @@ export const FOUR_ON_THREE_OFF: ShiftPattern = {
 
 /** Pins the old 30 min settle so numbers in older tests stay readable. */
 export const TEST_PREFS = { settleMin: 30 };
+
+export const FLIP_PREFS = { settleMin: 30, offDayStyle: 'flip' as const };

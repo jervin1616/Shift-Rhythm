@@ -115,7 +115,7 @@ export function getNowNext(input: PlanInput, now: Date): NowNext {
   const actions: NextAction[] = buildTimeline(input, from, 4)
     .filter((e) => e.start.getTime() > t && ACTION_LABEL[e.kind])
     .map((e) => {
-      const label = ACTION_LABEL[e.kind] as string;
+      const label = e.kind === 'sleep' && e.sleepType === 'nap' ? 'Start pre-shift nap' : (ACTION_LABEL[e.kind] as string);
       const msUntil = e.start.getTime() - t;
       return { kind: e.kind, label, at: e.start, msUntil, headline: `${label} in ${formatCountdown(msUntil)}` };
     });
