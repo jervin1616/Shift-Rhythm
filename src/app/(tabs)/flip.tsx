@@ -47,6 +47,14 @@ export default function DaysOff() {
         onPress={() => set({ offDayStyle: 'flip' })}
       />
 
+      <Stepper
+        label="Sleep length (adjustable default, 8 h suggested)"
+        valueText={formatDuration(prefs.sleepLengthMin)}
+        decDisabled={prefs.sleepLengthMin <= 300}
+        incDisabled={prefs.sleepLengthMin >= 660}
+        onDec={() => set({ sleepLengthMin: prefs.sleepLengthMin - 15 })}
+        onInc={() => set({ sleepLengthMin: prefs.sleepLengthMin + 15 })}
+      />
       {prefs.offDayStyle === 'nocturnal' ? (
         <>
           <TimeStepper label="Sleep start on off nights (adjustable default)" value={prefs.offNightSleepStart} onChange={(v) => set({ offNightSleepStart: v })} />
