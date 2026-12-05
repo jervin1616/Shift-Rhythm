@@ -178,3 +178,20 @@ describe('weekend tasks', () => {
     expect(starterTasks()).toHaveLength(5);
   });
 });
+
+describe('reminders on days off', () => {
+  const on = { ...DEFAULT_REMINDER_SETTINGS, enabled: true };
+  const items = buildReminders(input, new Date(2026, 0, 10, 12, 0), on, 3); // Sat noon, 3 days
+  const at = (type: string) => items.filter((r) => r.type === type).map((r) => fmt(r.at));
+  test('sleep start, wind-down and caffeine cutoff fire for the off-night sleeps', () => {
+    expect(at('sleep_start')).toEqual(expect.arrayContaining(['2026-01-11 04:00', '2026-01-12 05:00']));
+    expect(at('wind_down')).toEqual(expect.arrayContaining(['2026-01-11 03:15', '2026-01-12 04:15']));
+    expect(at('caffeine_cutoff')).toEqual(expect.arrayContaining(['2026-01-10 22:00', '2026-01-11 23:00']));
+  });
+  test('nothing fires during the off-day sleeps', () => {
+    for (const r of items) {
+      const t = fmt(r.at);
+      expect(t > '2026-01-11 04:00' && t < '2026-01-11 12:00').toBe(false);
+    }
+  });
+});
