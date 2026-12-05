@@ -38,7 +38,7 @@ export const DEFAULT_PREFS: Prefs = {
   offDayStyle: 'nocturnal',
   offNightSleepStart: '04:00',
   lastOffNightSleepStart: '05:00',
-  napOn: true,
+  napOn: false,
   napMin: 90,
   napEndBeforeLeaveMin: 90,
 };

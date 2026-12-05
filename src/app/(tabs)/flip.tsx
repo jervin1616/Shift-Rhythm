@@ -51,7 +51,7 @@ export default function DaysOff() {
         <>
           <TimeStepper label="Sleep start on off nights (adjustable default)" value={prefs.offNightSleepStart} onChange={(v) => set({ offNightSleepStart: v })} />
           <TimeStepper label="Sleep start on the last off night before work (adjustable default)" value={prefs.lastOffNightSleepStart} onChange={(v) => set({ lastOffNightSleepStart: v })} />
-          <Toggle label="Short nap before your first night back" value={prefs.napOn} onChange={(v) => set({ napOn: v })} />
+          <Toggle label="Short nap before your first night back (optional)" value={prefs.napOn} onChange={(v) => set({ napOn: v })} />
           {prefs.napOn ? (
             <Stepper
               label="Nap length"

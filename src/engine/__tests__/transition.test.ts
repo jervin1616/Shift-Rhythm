@@ -2,7 +2,7 @@ import { buildTimeline, getNowNext } from '..';
 import { FOUR_ON_THREE_OFF, NIGHTS_MON_FRI, fmt, of, sleepStarts } from '../test-helpers';
 
 // Owner settings: commute 15, settle 150, sleep 8 h, Mon-Fri 11 PM to 7 AM.
-const PREFS = { commuteMin: 15, settleMin: 150, sleepLengthMin: 480 };
+const PREFS = { commuteMin: 15, settleMin: 150, sleepLengthMin: 480, napOn: true };
 const input = { pattern: NIGHTS_MON_FRI, prefs: PREFS };
 
 describe('stay-nocturnal days off (default)', () => {
@@ -78,5 +78,12 @@ describe('now/next with a nap', () => {
   });
   test('during the nap the phase is sleeping', () => {
     expect(getNowNext(input, new Date(2026, 0, 12, 20, 0)).phase).toBe('sleeping');
+  });
+});
+
+describe('nap is opt-in', () => {
+  test('off by default: no nap block', () => {
+    const e = buildTimeline({ pattern: NIGHTS_MON_FRI, prefs: { commuteMin: 15, settleMin: 150 } }, '2026-01-09', 5);
+    expect(of(e, 'sleep').some((s) => s.sleepType === 'nap')).toBe(false);
   });
 });
