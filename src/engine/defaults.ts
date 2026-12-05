@@ -4,7 +4,7 @@ import type { Prefs } from './types';
 export const DEFAULT_PREFS: Prefs = {
   commuteMin: 15,
   sleepLengthMin: 480,
-  settleMin: 30,
+  settleMin: 90,
   wakeBufferMin: 60,
   caffeineCutoffBeforeSleepMin: 360,
   windDownBeforeSleepMin: 30,

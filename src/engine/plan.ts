@@ -10,6 +10,8 @@ interface Block {
   start: Date;
   end: Date;
   type: 'anchor' | 'flip';
+  /** When the person gets home (night-shift sleep only). Wind-down never fires before it. */
+  arrival?: Date;
 }
 
 function plusMin(d: Date, minutes: number): Date {
@@ -23,7 +25,8 @@ function blockFrom(start: Date, prefs: Prefs, type: Block['type']): Block {
 /** Sleep tied to a shift: after it (night) or ending before it (other). */
 function anchorBlock(shift: Shift, prefs: Prefs): Block {
   if (isNightShift(shift)) {
-    return blockFrom(plusMin(shift.end, prefs.commuteMin + prefs.settleMin), prefs, 'anchor');
+    const block = blockFrom(plusMin(shift.end, prefs.commuteMin + prefs.settleMin), prefs, 'anchor');
+    return { ...block, arrival: plusMin(shift.end, prefs.commuteMin) };
   }
   const wake = plusMin(shift.start, -(prefs.commuteMin + prefs.wakeBufferMin));
   return blockFrom(plusMin(wake, -prefs.sleepLengthMin), prefs, 'anchor');
@@ -89,9 +92,10 @@ export function buildTimeline(input: PlanInput, from: LocalDate, days: number): 
 
   blocks.forEach((b, i) => {
     events.push({ kind: 'sleep', start: b.start, end: b.end, label: 'Sleep', sleepType: b.type });
+    const windDownAt = plusMin(b.start, -prefs.windDownBeforeSleepMin);
     events.push({
       kind: 'wind_down',
-      start: plusMin(b.start, -prefs.windDownBeforeSleepMin),
+      start: b.arrival && windDownAt < b.arrival ? b.arrival : windDownAt,
       label: 'Wind down',
     });
     events.push({
@@ -146,4 +150,18 @@ export function nextSleep(events: PlanEvent[], now: Date): NextSleep | null {
     if (e.start > now) return { block: e, inProgress: false, msUntilStart: e.start.getTime() - now.getTime() };
   }
   return null;
+}
+
+/**
+ * Events to draw on one calendar day: everything that starts that day, plus
+ * ranges from the day before that run past midnight into it.
+ */
+export function eventsOverlappingDay(input: PlanInput, date: LocalDate): PlanEvent[] {
+  const dayStart = atMinutes(date, 0).getTime();
+  const dayEnd = atMinutes(addDays(date, 1), 0).getTime();
+  return buildTimeline(input, addDays(date, -1), 3).filter((e) => {
+    const s = e.start.getTime();
+    const end = e.end ? e.end.getTime() : s;
+    return e.end ? s < dayEnd && end > dayStart : s >= dayStart && s < dayEnd;
+  });
 }

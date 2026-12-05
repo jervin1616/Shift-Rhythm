@@ -21,9 +21,9 @@ describe('draft to pattern', () => {
     const d = { ...defaultDraft(today), kind: 'custom' as const, perDay: { 2: { start: '19:00', end: '03:00' } } };
     expect(draftToPattern(d)).toEqual({ kind: 'custom', perDay: { 2: { start: '19:00', end: '03:00' } } });
   });
-  it('passes commute and sleep length as adjustable defaults', () => {
-    expect(draftToPrefs({ ...defaultDraft(today), commuteMin: 25, sleepLengthMin: 450 }))
-      .toEqual({ commuteMin: 25, sleepLengthMin: 450 });
+  it('passes commute, settle time and sleep length as adjustable defaults', () => {
+    expect(draftToPrefs({ ...defaultDraft(today), commuteMin: 25, settleMin: 150, sleepLengthMin: 450 }))
+      .toEqual({ commuteMin: 25, settleMin: 150, sleepLengthMin: 450 });
   });
 });
 

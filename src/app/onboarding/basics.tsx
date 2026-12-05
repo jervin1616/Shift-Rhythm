@@ -17,12 +17,18 @@ export default function Basics() {
       }
     >
       <Title>Commute and sleep</Title>
-      <Body muted>These start as adjustable defaults. Set them to match your life. You can change them later in Settings.</Body>
+      <Body muted>These start as adjustable defaults. Set them to match your life. Include showering, eating and winding down in the time from getting home to asleep. You can change them later in Settings.</Body>
       <Stepper
         label="Commute, one way" valueText={formatDuration(draft.commuteMin)}
         onDec={() => updateDraft({ commuteMin: Math.max(0, draft.commuteMin - 5) })}
         onInc={() => updateDraft({ commuteMin: Math.min(120, draft.commuteMin + 5) })}
         decDisabled={draft.commuteMin <= 0} incDisabled={draft.commuteMin >= 120}
+      />
+      <Stepper
+        label="From getting home to asleep" valueText={formatDuration(draft.settleMin)}
+        onDec={() => updateDraft({ settleMin: Math.max(0, draft.settleMin - 15) })}
+        onInc={() => updateDraft({ settleMin: Math.min(240, draft.settleMin + 15) })}
+        decDisabled={draft.settleMin <= 0} incDisabled={draft.settleMin >= 240}
       />
       <Stepper
         label="Sleep length" valueText={formatDuration(draft.sleepLengthMin)}

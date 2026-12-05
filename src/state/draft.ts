@@ -11,6 +11,7 @@ export interface Draft {
   cycleStart: LocalDate;
   perDay: Partial<Record<Weekday, ShiftTimes>>;
   commuteMin: number;
+  settleMin: number;
   sleepLengthMin: number;
 }
 
@@ -28,6 +29,7 @@ export function defaultDraft(today: LocalDate): Draft {
     cycleStart: today,
     perDay: {},
     commuteMin: 15,
+    settleMin: 90,
     sleepLengthMin: 480,
   };
 }
@@ -50,7 +52,7 @@ export function draftToPattern(d: Draft): ShiftPattern {
 }
 
 export function draftToPrefs(d: Draft): Partial<Prefs> {
-  return { commuteMin: d.commuteMin, sleepLengthMin: d.sleepLengthMin };
+  return { commuteMin: d.commuteMin, settleMin: d.settleMin, sleepLengthMin: d.sleepLengthMin };
 }
 
 /** Human-readable problems that block moving on. Empty means valid. */

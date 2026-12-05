@@ -3,7 +3,7 @@
 Resume here in any new session. Read CLAUDE.md first.
 
 ## Current phase
-Phase 4 — Data and onboarding (built; owner phone check pending)
+Phase 5 — Core screens (in progress: Today done; Week, Days off, Settings still placeholders)
 
 ## Done
 - CLAUDE.md, PROGRESS.md, BACKLOG.md created.
@@ -38,7 +38,18 @@ Phase 4 — Data and onboarding (built; owner phone check pending)
 - typedRoutes disabled in app.json (types are generated only by the dev server; hrefs are plain strings).
 - Owner schedule confirmed: shifts START Mon-Fri at 11 PM, end 7 AM next day, commute ~15 min, does not eat during shift.
 
+## Phase 5a results (verified in cloud container web build; NOT yet on the owner's phone)
+- Owner phone test of Phase 4: reached the plan screen; data persisted after closing and reopening Expo Go (expo-sqlite path confirmed on iPhone).
+- Owner feedback: plan was weak. Real routine: 2-3 hours between getting home and being asleep. Fix: settleMin default 30 -> 90, new onboarding stepper "From getting home to asleep" (0-4 h), wind-down never fires before arriving home. Owner should Redo setup (Settings tab) and set about 2.5 h; old saved data uses the 90 min default.
+- Owner feedback: text list unusable; wants a calendar-app look. Built Today as a calendar-style day view: hour rows, sleep and shift blocks sized by duration (left lane), meal/caffeine/wind-down markers (right lane), now line, previous/next day, next-sleep countdown card, dark and light.
+- Navigation: tabs Today / Week / Days off / Settings under src/app/(tabs). Root index is a gate (onboarding vs /today).
+- Tests: 73 jest tests pass; tsc and lint exit 0. Browser run: onboarding flow 23 checks pass, Today screenshots at fixed clock times, no console errors.
+- Bugs found by looking at screenshots and measuring boxes: marker covered the shift title; lane widths wrong on web; time text clipped. All fixed.
+- NOT verified: Today on the iPhone, VoiceOver, Dynamic Type. Week, Days off and Settings editing not built yet.
+- Backlog added: appointments/meetings/recurring tasks (first post-launch candidate), month grid view.
+
 ## Next
+- Phase 5b: Week view (calendar-style), Days off (flip planner with adjustable hours per day), Settings (edit schedule and every adjustable default, privacy/support links placeholders, disclaimer). Then VoiceOver and Dynamic Type check.
 - Owner: run on Mac + Expo Go and confirm the screen (README has the commands).
 - Phase 3: schedule engine + tests.
 - Revisit willingness-to-pay question with real people before the enrollment gate.

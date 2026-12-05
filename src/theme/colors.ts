@@ -11,6 +11,30 @@ const dark: typeof light = {
 
 export type Colors = typeof light;
 
+export type KindColor = { bg: string; fg: string };
+
+// Every block also carries a text label, so color is never the only signal.
+const kindsLight = {
+  sleep: { bg: '#1E3A8A', fg: '#FFFFFF' },
+  shift: { bg: '#92400E', fg: '#FFFFFF' },
+  main_meal: { bg: '#166534', fg: '#FFFFFF' },
+  snack: { bg: '#166534', fg: '#FFFFFF' },
+  caffeine_cutoff: { bg: '#9F1239', fg: '#FFFFFF' },
+  wind_down: { bg: '#5B21B6', fg: '#FFFFFF' },
+} as const;
+const kindsDark = {
+  sleep: { bg: '#93B4FF', fg: '#0B0F1A' },
+  shift: { bg: '#FBBF77', fg: '#0B0F1A' },
+  main_meal: { bg: '#86EFAC', fg: '#0B0F1A' },
+  snack: { bg: '#86EFAC', fg: '#0B0F1A' },
+  caffeine_cutoff: { bg: '#FDA4AF', fg: '#0B0F1A' },
+  wind_down: { bg: '#C4B5FD', fg: '#0B0F1A' },
+} as const;
+
+export function useKindColors(): Record<keyof typeof kindsLight, KindColor> {
+  return useColorScheme() === 'dark' ? kindsDark : kindsLight;
+}
+
 /** Dark mode follows the phone setting. Night workers use the phone in the dark. */
 export function useColors(): Colors {
   return useColorScheme() === 'dark' ? dark : light;

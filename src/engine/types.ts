@@ -29,7 +29,7 @@ export interface Prefs {
   /** One-way commute. */
   commuteMin: number;
   sleepLengthMin: number;
-  /** Time between arriving home and starting sleep (night shifts). */
+  /** Time between getting home and being asleep, after a night shift. */
   settleMin: number;
   /** Wake this long before leaving for a non-night shift. */
   wakeBufferMin: number;

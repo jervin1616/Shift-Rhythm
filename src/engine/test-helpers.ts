@@ -25,3 +25,6 @@ export const FOUR_ON_THREE_OFF: ShiftPattern = {
   startDate: '2026-01-05',
   times: { start: '23:00', end: '07:00' },
 };
+
+/** Pins the old 30 min settle so numbers in older tests stay readable. */
+export const TEST_PREFS = { settleMin: 30 };

@@ -18,3 +18,4 @@ Nothing here is built before launch unless it blocks launch.
 
 ## Requested by owner 2026-12-05 (after Phase 4 phone test)
 - Appointments, meetings and other recurring tasks on the timeline, with sleep and flip plan working around them. NOT in locked v1 scope, does not block launch. Likely first post-launch feature. Design note: model them as "busy blocks" the engine must not place sleep over; needs its own storage table and a conflict rule.
+- Month grid calendar view (owner wants a calendar-app feel; locked v1 has Today day-view and Week view only). 2026-12-05.

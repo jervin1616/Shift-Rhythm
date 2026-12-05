@@ -7,6 +7,11 @@ export function formatTime(d: Date): string {
   return `${h12}:${String(d.getMinutes()).padStart(2, '0')} ${h24 >= 12 ? 'PM' : 'AM'}`;
 }
 
+/** '11 PM' on the hour, '9:45 AM' otherwise. For tight spaces. */
+export function formatTimeCompact(d: Date): string {
+  return d.getMinutes() === 0 ? formatTime(d).replace(':00', '') : formatTime(d);
+}
+
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
