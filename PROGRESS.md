@@ -71,6 +71,7 @@ Coach build (see COACH_SPEC.md): stages 1-8 BUILT in the cloud and tested in a b
 - Now tab: hero card (phase chip, big countdown, then-line), suggestion/check-in/reminder cards, "Your day" checklist (green check done, ringed dot next, outline later), tasks bar.
 - Dark mode: Settings > Appearance (System / Dark / Light). Palette in src/theme/palette.ts; a jest test checks every text/background pair meets WCAG AA 4.5:1 in both modes. Softer off-white text in dark.
 - Added dependency @expo/vector-icons (bundled with Expo Go).
+- Week tab is now a 7-column calendar grid (hours down, colored sleep/shift/task blocks, today highlighted, now line); tap a day to open it on the Day tab. Summary shown as three stat tiles.
 - Weekend tasks: each task now gets its own time (no two the same), 8 AM-10 PM window, max 2 per day.
 - Verified: 175 jest tests, tsc, lint, 21 browser checks, dark and light screenshots of every tab. NOT yet seen on the iPhone.
 

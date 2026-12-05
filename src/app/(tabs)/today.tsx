@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { ScrollViewInstance } from 'react-native';
+import { useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AppHeader, Button } from '../../components/ui';
@@ -15,7 +16,14 @@ export default function Today() {
   const { appState } = useApp();
   const c = useColors();
   const [now, setNow] = useState(() => new Date());
-  const [viewDate, setViewDate] = useState(() => toLocalDate(new Date()));
+  const { date: dateParam } = useLocalSearchParams<{ date?: string }>();
+  const [viewDate, setViewDate] = useState(() => (dateParam && /^\d{4}-\d{2}-\d{2}$/.test(dateParam) ? dateParam : toLocalDate(new Date())));
+  // A tap on a day in the Week tab passes ?date=. Adjust state while rendering (React's pattern for props).
+  const [seenParam, setSeenParam] = useState(dateParam);
+  if (dateParam !== seenParam) {
+    setSeenParam(dateParam);
+    if (dateParam && /^\d{4}-\d{2}-\d{2}$/.test(dateParam)) setViewDate(dateParam);
+  }
   const scroller = useRef<ScrollViewInstance>(null);
 
   useEffect(() => {
