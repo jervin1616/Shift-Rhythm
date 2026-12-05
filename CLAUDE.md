@@ -44,7 +44,7 @@ The schedule engine is pure TypeScript with NO UI code, so it is unit-testable.
 
 ## Phases
 
-- Phase 0: Check setup (OS, Node, git, npm), iPhone for testing, accounts (Apple Developer $99/yr, Expo free, RevenueCat free). Start Apple enrollment now.
+- Phase 0: Check setup (OS, Node, git, npm), iPhone for testing, accounts (Apple Developer $99/yr, Expo free, RevenueCat free). Apple enrollment is DEFERRED by owner decision (see Decisions below).
 - Phase 1: Reality check. (a) read 1–2 star reviews of top 5 night-shift apps, (b) asked in two night-shift communities, (c) asked 3+ coworkers if they'd pay ~$25. If skipped, push back and record the skip. Save findings to MARKET_NOTES.md.
 - Phase 2: Name and scaffold. Do not use "Night Shift" (Apple feature name). Search App Store for conflicts. Create Expo project, folders, TypeScript, lint, tests. Run on iPhone via Expo Go.
 - Phase 3: Schedule engine + tests: fixed nights, 4-on-3-off, crossing midnight, DST, day-off flip. Show test results.
@@ -58,3 +58,9 @@ The schedule engine is pure TypeScript with NO UI code, so it is unit-testable.
 - Phase 11: Submit with EAS Submit, App Store Connect walkthrough, rejection-reason answers (subscription terms, health claims, minimum functionality, restore purchases).
 - Phase 12: Launch and first 30 days: release plan, where to post, ratings prompts without nagging, weekly numbers (impressions, product page views, downloads, trial starts, paid conversions, D1/D7 retention), one improvement per week, and what result means the IDEA (not just the paywall) must change.
 - Later (not now): Android / Google Play (check new-developer requirements), home screen widget, calendar sync.
+
+## Decisions (owner-confirmed)
+
+- Apple Developer enrollment is deferred until the owner has used the product themselves (target gate: end of Phase 6, after about a week of real use on their own shifts). Coach pushed back: Phase 7 (paywall) and TestFlight are blocked until enrollment, and enrollment problems are found late. Owner accepted that cost.
+- Until enrollment: build and test with Expo Go on iPhone and as a web build for sharing with coworkers. Web is a test harness only, not a platform. Notifications and RevenueCat do not work on web, so those are tested on the phone (notifications) and in Phase 7 (purchases).
+- Free prep to do now: Apple ID with two-factor on, legal name matches government ID.
