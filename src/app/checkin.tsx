@@ -9,7 +9,7 @@ import { formatDateShort, formatTime } from '../format/plan';
 import { useApp } from '../state/AppProvider';
 import { useColors } from '../theme/colors';
 
-/** Under 20 seconds: wake time (already filled in), 3 taps, save. */
+/** Under 20 seconds: fall-asleep and wake times (already filled in), 3 taps, save. */
 export default function CheckInScreen() {
   const { appState, updateAppState } = useApp();
   const router = useRouter();
@@ -20,6 +20,7 @@ export default function CheckInScreen() {
     [appState, now],
   );
   const [offsetMin, setOffsetMin] = useState(0);
+  const [sleepOffsetMin, setSleepOffsetMin] = useState(0);
   const [quality, setQuality] = useState<number | null>(null);
   const [energy, setEnergy] = useState<number | null>(null);
   const [followed, setFollowed] = useState<CheckIn['followed'] | null>(null);
@@ -36,12 +37,13 @@ export default function CheckInScreen() {
   }
 
   const actual = new Date(pending.plannedWake.getTime() + offsetMin * 60000);
+  const fellAsleep = new Date(pending.plannedSleepStart.getTime() + sleepOffsetMin * 60000);
   const ready = quality !== null && energy !== null && followed !== null;
 
   const save = async () => {
     if (!ready) return;
     setSaving(true);
-    const row = makeCheckIn(pending, now, actual, quality, energy, followed);
+    const row = makeCheckIn(pending, now, actual, quality, energy, followed, fellAsleep);
     await updateAppState({ checkins: [...appState.checkins.filter((x) => x.date !== row.date), row] });
     router.back();
   };
@@ -57,6 +59,22 @@ export default function CheckInScreen() {
     >
       <Title>How did it go?</Title>
       <Body muted>{formatDateShort(pending.date)}. Nothing here is graded. It helps tune your suggested schedule.</Body>
+
+      <View style={{ gap: 8 }}>
+        <Label>You fell asleep at</Label>
+        <Text accessibilityLabel={`Fell asleep at ${formatTime(fellAsleep)}`} style={{ color: c.text, fontSize: 26, fontWeight: '800' }}>
+          {formatTime(fellAsleep)}
+          {sleepOffsetMin === 0 ? '  (as planned)' : ''}
+        </Text>
+        <View style={{ flexDirection: 'row', gap: 8 }}>
+          <View style={{ flex: 1 }}><Button kind="secondary" label="1 h earlier" onPress={() => setSleepOffsetMin(sleepOffsetMin - 60)} /></View>
+          <View style={{ flex: 1 }}><Button kind="secondary" label="15 min earlier" onPress={() => setSleepOffsetMin(sleepOffsetMin - 15)} /></View>
+        </View>
+        <View style={{ flexDirection: 'row', gap: 8 }}>
+          <View style={{ flex: 1 }}><Button kind="secondary" label="15 min later" onPress={() => setSleepOffsetMin(sleepOffsetMin + 15)} /></View>
+          <View style={{ flex: 1 }}><Button kind="secondary" label="1 h later" onPress={() => setSleepOffsetMin(sleepOffsetMin + 60)} /></View>
+        </View>
+      </View>
 
       <View style={{ gap: 8 }}>
         <Label>You woke up at</Label>

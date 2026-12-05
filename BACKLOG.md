@@ -21,7 +21,6 @@ Nothing here is built before launch unless it blocks launch.
 - Month grid calendar view (owner wants a calendar-app feel; locked v1 has Today day-view and Week view only). 2026-12-05.
 
 ## From coach stages 2-8 (2026-12-05)
-- Ask 'when did you fall asleep' in the check-in so weekly sleep hours are measured, not estimated.
 - Task list: fixed-time appointments, recurring tasks, reminders for tasks (still not in scope).
 - Real sunrise and sunset from date and location (currently manual).
 - Weekly summary charts (spec says plain language only).

@@ -98,7 +98,7 @@ export default function Week() {
       {summary ? (
         <Card label="Weekly summary">
           <Body>Check-ins: {summary.count}</Body>
-          <Body>Average sleep: {summary.avgSleepHours} h (estimated from planned sleep start)</Body>
+          <Body>Average sleep: {summary.avgSleepHours} h{summary.sleepEstimated ? ' (partly estimated)' : ''}</Body>
           <Body>Wake time varied by about {summary.wakeSpreadMin} min</Body>
           <Body>Cutoff and meals followed: {summary.followedPct}%</Body>
           <Body>Quality {summary.avgQuality} of 5, energy {summary.avgEnergy} of 5</Body>

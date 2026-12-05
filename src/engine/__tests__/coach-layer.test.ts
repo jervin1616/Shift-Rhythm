@@ -11,7 +11,7 @@ const prefs = resolvePrefs(input.prefs);
 function ci(date: string, wakeLateMin: number, quality: number, followed: CheckIn['followed'] = 'yes'): CheckIn {
   const [y, m, d] = date.split('-').map(Number);
   const planned = new Date(y, m - 1, d, 17, 45);
-  const sleep = new Date(y, m - 1, d - 1 + 0, 9, 45);
+  const sleep = new Date(y, m - 1, d, 9, 45);
   return {
     date,
     at: new Date(y, m - 1, d, 18, 0).toISOString(),
@@ -193,5 +193,23 @@ describe('reminders on days off', () => {
       const t = fmt(r.at);
       expect(t > '2026-01-11 04:00' && t < '2026-01-11 12:00').toBe(false);
     }
+  });
+});
+
+describe('fall-asleep time in check-ins', () => {
+  test('measured sleep uses the fall-asleep time when saved', () => {
+    const base = ci('2026-01-08', 0, 4); // planned 9:45 AM to 5:45 PM = 8 h
+    const late = { ...base, actualSleepStart: new Date(2026, 0, 8, 12, 15).toISOString() }; // 5.5 h
+    expect(weeklySummary([base], '2026-01-12')!.avgSleepHours).toBe(8);
+    expect(weeklySummary([base], '2026-01-12')!.sleepEstimated).toBe(true);
+    const s = weeklySummary([late], '2026-01-12')!;
+    expect(s.avgSleepHours).toBe(5.5);
+    expect(s.sleepEstimated).toBe(false);
+  });
+  test('makeCheckIn stores it', () => {
+    const now = new Date(2026, 0, 6, 18, 30);
+    const p = pendingCheckIn(input, now, [])!;
+    const row = makeCheckIn(p, now, p.plannedWake, 4, 4, 'yes', new Date(2026, 0, 6, 11, 0));
+    expect(fmt(new Date(row.actualSleepStart as string))).toBe('2026-01-06 11:00');
   });
 });

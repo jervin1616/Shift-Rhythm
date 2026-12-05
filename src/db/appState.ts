@@ -94,7 +94,7 @@ function listOf<T>(v: unknown, ok: (x: unknown) => x is T): T[] {
 }
 const isCheckIn = (x: unknown): x is CheckIn =>
   isObject(x) && typeof x.date === 'string' && DATE.test(x.date) && ISO(x.at) && ISO(x.plannedSleepStart)
-  && ISO(x.plannedWake) && ISO(x.actualWake) && rating(x.quality) && rating(x.energy)
+  && ISO(x.plannedWake) && ISO(x.actualWake) && (x.actualSleepStart === undefined || ISO(x.actualSleepStart)) && rating(x.quality) && rating(x.energy)
   && (x.followed === 'yes' || x.followed === 'partly' || x.followed === 'no');
 const isSuggestion = (x: unknown): x is Suggestion =>
   isObject(x) && typeof x.id === 'string' && typeof x.text === 'string' && ISO(x.createdAt)

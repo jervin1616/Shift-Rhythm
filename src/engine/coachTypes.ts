@@ -8,6 +8,8 @@ export interface CheckIn {
   at: string;
   plannedSleepStart: string;
   plannedWake: string;
+  /** When the person actually fell asleep. Missing on check-ins saved before this was asked. */
+  actualSleepStart?: string;
   actualWake: string;
   /** 1-5 */
   quality: number;

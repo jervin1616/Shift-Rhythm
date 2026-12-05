@@ -31,6 +31,7 @@ export function makeCheckIn(
   quality: number,
   energy: number,
   followed: CheckIn['followed'],
+  actualSleepStart?: Date,
 ): CheckIn {
   return {
     date: pending.date,
@@ -38,6 +39,7 @@ export function makeCheckIn(
     plannedSleepStart: pending.plannedSleepStart.toISOString(),
     plannedWake: pending.plannedWake.toISOString(),
     actualWake: actualWake.toISOString(),
+    ...(actualSleepStart ? { actualSleepStart: actualSleepStart.toISOString() } : {}),
     quality,
     energy,
     followed,
@@ -49,7 +51,8 @@ export function wakeDeltaMin(c: CheckIn): number {
   return (new Date(c.actualWake).getTime() - new Date(c.plannedWake).getTime()) / 60000;
 }
 
-/** Hours slept, estimated from the planned sleep start to the actual wake. */
+/** Hours slept: fall-asleep time to wake time. Uses the planned sleep start when no fall-asleep time was saved. */
 export function estimatedSleepHours(c: CheckIn): number {
-  return (new Date(c.actualWake).getTime() - new Date(c.plannedSleepStart).getTime()) / 3600000;
+  const start = c.actualSleepStart ?? c.plannedSleepStart;
+  return (new Date(c.actualWake).getTime() - new Date(start).getTime()) / 3600000;
 }

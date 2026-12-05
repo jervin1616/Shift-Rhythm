@@ -6,6 +6,8 @@ import type { LocalDate } from './types';
 export interface WeeklySummary {
   count: number;
   avgSleepHours: number;
+  /** True when any check-in lacks a fall-asleep time, so the average is partly estimated. */
+  sleepEstimated: boolean;
   /** Spread between the earliest and latest wake clock time, in minutes. */
   wakeSpreadMin: number;
   /** Average of yes = 1, partly = 0.5, no = 0, as a percent. */
@@ -56,6 +58,7 @@ export function weeklySummary(checkins: CheckIn[], end: LocalDate): WeeklySummar
   return {
     count: week.length,
     avgSleepHours: Math.round(avgSleep * 10) / 10,
+    sleepEstimated: week.some((c) => !c.actualSleepStart),
     wakeSpreadMin: spread,
     followedPct,
     avgQuality: Math.round(mean(week.map((c) => c.quality)) * 10) / 10,
