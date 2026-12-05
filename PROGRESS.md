@@ -14,6 +14,7 @@ Phase 2 — Name and scaffold (code done; iPhone Expo Go check pending owner)
 ## Phase 2 results (verified in cloud container)
 - Expo SDK 58.1.1 (npm latest), React Native 0.88.1, expo-router 58, TypeScript 6. Node requirement ^22.13 OK (Mac has 22.23.4).
 - npm test: 3 passed. npm run lint: exit 0. npm run typecheck: exit 0. Static web export OK; headless Chromium render showed the home text with no console errors.
+- Fix after owner's Mac install showed peer-dependency warnings: moved jest and @types/jest to 30 (jest-expo 58 is built on Jest 30). ESLint stays on 9: ESLint 10 crashes eslint-plugin-react inside eslint-config-expo. npm may still print an ESLint 9 'no longer supported' notice; harmless. Clean `npm ci` here shows no ERESOLVE warnings.
 - NOT verified: running on the owner's iPhone in Expo Go.
 - `npx expo install` is blocked in the cloud sandbox network; versions were taken from node_modules/expo/bundledNativeModules.json. On the Mac use `npx expo install` for new packages.
 - Codename: turnaround. Final name picked before the enrollment gate (ShiftRhythm is taken on the App Store). No bundle identifier set yet (needs the final name).
