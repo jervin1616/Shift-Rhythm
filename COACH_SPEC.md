@@ -36,3 +36,12 @@ One shift pattern per user (fixed days, cycle, or custom per-day all stay), loca
 ## Stages
 1. Rules engine + config (DONE, see PROGRESS.md) 2. Now/Next screen 3. Check-in 4. Reminders 5. Adaptation 6. Weekly summary 7. Transition engine (coach suggests moving it earlier because stage 2 needs the first-night-back nap).
 After each stage: tell owner what to test on the phone and wait for confirmation.
+
+## Owner's real weekend pattern (2026-12-05) — input for the stage 7 transition engine
+Shifts start Mon–Fri 11 PM, end 7 AM. Off nights: Sat and Sun. Owner calls it a "psychological flip of AM and PM": stays nocturnal, no true flip to daytime.
+- Sat (after Fri shift): fall asleep 10 AM–12 PM, wake ~5 PM (about 6–7 h).
+- Sun (after Sat night awake): asleep ~4 AM, wake ~12–1 PM (about 8–9 h).
+- Mon (after Sun night awake): asleep 4–6 AM, wake ~5 PM (about 11–13 h in bed), then 11 PM shift.
+Engine (old flip chain) says Sat 9:45 AM, Sun 7:45 AM, Mon 5:45 AM, all 8 h. Sat and Mon starts roughly match; Sun is ~4 h too early; wake times and lengths differ.
+Implication: off-night sleep must be modeled as a "stay nocturnal" style (late anchor sleep, variable length, long sleep before first night back), not a fixed 2 h/day step. Style should be a setting; this is the owner's default.
+Open: Sun 4 AM is a ~7 h advance versus Sat's 11 AM start. Works only because Sat's sleep is short (split day).
