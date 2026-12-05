@@ -52,6 +52,7 @@
     "testPathIgnorePatterns": [
       "/node_modules/",
       "/dist/"
-    ]
+    ],
+    "globalSetup": "./jest.global-setup.js"
   }
 }

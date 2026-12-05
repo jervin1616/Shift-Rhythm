@@ -3,7 +3,7 @@
 Resume here in any new session. Read CLAUDE.md first.
 
 ## Current phase
-Phase 3 — Schedule engine (Phase 2 done: owner confirmed app opens in Expo Go via tunnel)
+Phase 3 — Schedule engine (built and tested; owner review of the plan output pending)
 
 ## Done
 - CLAUDE.md, PROGRESS.md, BACKLOG.md created.
@@ -20,6 +20,12 @@ Phase 3 — Schedule engine (Phase 2 done: owner confirmed app opens in Expo Go 
 - `npx expo install` is blocked in the cloud sandbox network; versions were taken from node_modules/expo/bundledNativeModules.json. On the Mac use `npx expo install` for new packages.
 - Codename: turnaround. Final name picked before the enrollment gate (ShiftRhythm is taken on the App Store). No bundle identifier set yet (needs the final name).
 - Owner workflow: coach writes all code in the cloud session; owner pulls on Mac to run, and deploys the web build.
+
+## Phase 3 results (verified in cloud container, TZ America/New_York)
+- Engine in src/engine (see its README.md for rules and limits). 31 tests pass across 3 suites: fixed nights, 4-on-3-off, shifts crossing midnight, custom per-day, daylight saving (spring forward and fall back, shift length and flip on wall clock), day-off flip (speed adjustable), meal cutoff, next-sleep countdown, banned-word label check.
+- tsc and lint exit 0.
+- Owner schedule used as sample: 23:00-07:00, commute 15 min. Owner's work days not yet asked (tests assume Mon-Fri starts).
+- Owner decision: wants the "not medical advice" line removed. Coach kept it (locked scope, onboarding and settings only; verify Apple wording in Phase 10).
 
 ## Next
 - Owner: run on Mac + Expo Go and confirm the screen (README has the commands).
