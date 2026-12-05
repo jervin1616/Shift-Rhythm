@@ -3,7 +3,7 @@
 Resume here in any new session. Read CLAUDE.md first.
 
 ## Current phase
-Phase 1 — Reality check (coach research done, owner checks (a)(b)(c) pending)
+Phase 2 — Name and scaffold (Phase 1 skipped by owner choice, recorded in MARKET_NOTES.md)
 
 ## Done
 - CLAUDE.md, PROGRESS.md, BACKLOG.md created.
@@ -12,7 +12,7 @@ Phase 1 — Reality check (coach research done, owner checks (a)(b)(c) pending)
 - Cloud sandbox checked (NOT the owner's machine): Node v22.23.5, npm 10.9.9, git 2.43.0, Linux.
 
 ## Next
-- Phase 1: reality check (free).
+- Revisit willingness-to-pay question with real people before the enrollment gate.
 - Phase 2: name + scaffold, Expo Go on iPhone, check Expo Node requirement and expo-sqlite web support in current docs first.
 - Later: enrollment gate at end of Phase 6 (see decisions).
 

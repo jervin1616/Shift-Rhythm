@@ -36,3 +36,6 @@ Status of the three Phase 1 checks: (a) partial, (b) not done, (c) not done. Own
 
 ## Owner findings
 - 2026-12-05 owner report: coworkers do not use any app to help with night shift. (Count asked and the pay question not yet recorded.)
+
+## Skip record (Phase 1)
+- 2026-12-05: Owner chose to move on to building without completing (a) review reading, (b) community questions, or (c) the "$25" willingness-to-pay question (4 coworkers asked only about current app use; none use one). Coach pushed back twice. Owner plan: build it, use it personally, then decide. Revisit the $25 question with real people before the Apple enrollment gate (end of Phase 6).
