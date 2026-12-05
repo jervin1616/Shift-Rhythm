@@ -1,0 +1,91 @@
+<!doctype html><html><head><meta charset="utf-8"><title>UI concepts</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:#e9ebee;padding:28px;color:#111}
+h1{font-size:26px;margin-bottom:4px}.sub{color:#555;margin-bottom:22px;font-size:15px}
+.grid{display:flex;gap:26px;flex-wrap:wrap}
+.col{width:300px}
+.cap{margin-top:12px;font-size:14px;line-height:1.4;color:#222}.cap b{font-size:17px;display:block;margin-bottom:2px}.cap i{color:#666;font-style:normal;display:block;margin-top:4px;font-size:13px}
+.phone{width:300px;height:620px;border-radius:38px;border:8px solid #111;overflow:hidden;position:relative;display:flex;flex-direction:column;box-shadow:0 8px 24px #0003}
+.tabs{display:flex;justify-content:space-around;padding:8px 4px 14px;font-size:10px;border-top:1px solid #0002}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;width:20%}.tab .ic{font-size:20px;line-height:22px}
+.body{flex:1;overflow:hidden;padding:14px}
+/* 1 feed */
+.p1{background:#f0f2f5}.p1 .top{background:#fff;padding:14px 14px 10px;font-weight:800;font-size:22px;color:#1d4ed8;display:flex;justify-content:space-between;align-items:center}
+.p1 .top span{font-size:12px;font-weight:600;color:#555;background:#e4e6eb;border-radius:14px;padding:5px 10px}
+.p1 .card{background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:0 1px 2px #0002}
+.p1 .hero{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff}.p1 .chip{display:inline-block;background:#ffffff33;border-radius:12px;padding:3px 10px;font-size:11px;font-weight:700;letter-spacing:.5px}
+.p1 .big{font-size:26px;font-weight:900;line-height:1.1;margin:8px 0 2px}.p1 .row{display:flex;gap:8px;align-items:center}
+.p1 .av{width:34px;height:34px;border-radius:50%;background:#dbeafe;display:flex;align-items:center;justify-content:center;font-size:17px}
+.p1 .btn{background:#1d4ed8;color:#fff;border-radius:18px;padding:7px 14px;font-weight:700;font-size:13px}.p1 .btn.g{background:#e4e6eb;color:#111}
+.p1 .tabs{background:#fff;color:#65676b}.p1 .tab.on{color:#1d4ed8}
+.p1 small{color:#65676b;font-size:12px}.p1 .composer{display:flex;gap:8px;align-items:center}.p1 .pill{flex:1;background:#f0f2f5;border-radius:20px;padding:9px 12px;color:#65676b;font-size:13px}
+/* 2 dial */
+.p2{background:radial-gradient(circle at 50% 18%,#1b2a5c,#070b18 70%);color:#fff}.p2 .tabs{color:#8a93b0;border-color:#ffffff22}.p2 .tab.on{color:#9db8ff}
+.dial{width:210px;height:210px;border-radius:50%;margin:8px auto 0;position:relative;background:conic-gradient(#6d8cff 0 33%,#0000 33% 62%,#fbbf77 62% 92%,#0000 92%);display:flex;align-items:center;justify-content:center}
+.dial:before{content:"";position:absolute;inset:14px;background:#0a1020;border-radius:50%}
+.dial .in{position:relative;text-align:center}.dial .in small{display:block;letter-spacing:2px;font-size:10px;color:#9db8ff;font-weight:700}.dial .in b{font-size:30px;line-height:1.05;display:block;margin:4px 0}.dial .in span{font-size:12px;color:#aab}
+.sheet{background:#ffffff12;border-radius:18px;padding:10px 12px;margin:10px 0;font-size:13px}.sheet .r{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #ffffff14}.sheet .r:last-child{border:0}.sheet .r span:last-child{color:#9db8ff}
+/* 3 timeline */
+.p3{background:#fff}.p3 h3{font-size:24px;font-weight:900;padding:16px 16px 4px}.p3 .date{padding:0 16px 8px;color:#777;font-size:13px}
+.p3 .tl{padding:0 16px;position:relative}.p3 .tl:before{content:"";position:absolute;left:29px;top:6px;bottom:6px;width:2px;background:#e5e7eb}
+.p3 .st{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;position:relative}.p3 .dot{width:28px;height:28px;border-radius:50%;background:#e5e7eb;display:flex;align-items:center;justify-content:center;font-size:14px;z-index:1;flex:none}
+.p3 .dot.done{background:#22c55e;color:#fff}.p3 .dot.now{background:#1d4ed8;color:#fff;box-shadow:0 0 0 5px #1d4ed833}
+.p3 .st b{font-size:15px}.p3 .st small{display:block;color:#777;font-size:12px}.p3 .st.past{opacity:.5}
+.p3 .nowcard{background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:8px 10px;flex:1}.p3 .nowcard b{font-size:16px;color:#1d4ed8}
+.p3 .tabs{background:#fff;color:#888}.p3 .tab.on{color:#1d4ed8}
+/* 4 calm */
+.p4{background:linear-gradient(#0f172a,#1e1b4b);color:#fff;text-align:center}.p4 .body{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
+.p4 .moon{font-size:54px}.p4 .lab{letter-spacing:3px;font-size:11px;color:#a5b4fc;font-weight:700}.p4 .h{font-size:34px;font-weight:900;line-height:1.1}.p4 .t{color:#c7d2fe;font-size:15px}
+.p4 .go{background:#fff;color:#1e1b4b;border-radius:30px;padding:14px 34px;font-weight:800;font-size:16px;margin-top:10px}.p4 .snz{color:#a5b4fc;font-size:14px}
+.p4 .dots{display:flex;gap:6px;margin-top:18px}.p4 .dots i{width:7px;height:7px;border-radius:50%;background:#ffffff44}.p4 .dots i.on{background:#fff}
+.p4 .tabs{border:0;color:#8b93c9}.p4 .tab.on{color:#fff}
+/* 5 bento */
+.p5{background:#0b0f1a;color:#fff}.p5 .body{padding:12px}.p5 h3{font-size:22px;font-weight:900;margin:6px 2px 10px}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tile{border-radius:20px;padding:12px;min-height:96px}.tile small{font-size:11px;font-weight:700;opacity:.85;letter-spacing:.5px;display:block}.tile b{font-size:21px;line-height:1.1;display:block;margin-top:4px}.tile span{font-size:12px;opacity:.85;display:block;margin-top:3px}
+.w2{grid-column:span 2}.t1{background:linear-gradient(135deg,#4f46e5,#7c3aed)}.t2{background:#f59e0b;color:#1a1200}.t3{background:#0d9488}.t4{background:#1f2937}.t5{background:#e11d48}
+.p5 .tabs{border-color:#ffffff22;color:#7c86a3}.p5 .tab.on{color:#a5b4fc}
+</style></head><body>
+<h1>turnaround: five UI concepts</h1>
+<div class="sub">Same data in every one (Tuesday evening, 39 min before leaving for an 11 PM shift). Each shows the Now screen.</div>
+<div class="grid">
+
+<div class="col"><div class="phone p1"><div class="top">turnaround<span>Tue, Jan 6</span></div><div class="body">
+ <div class="card hero"><span class="chip">PRE-SHIFT</span><div class="big">Leave for work in 39 min</div><div style="font-size:13px;opacity:.9">at 10:40 PM · then caffeine cutoff 3:45 AM</div></div>
+ <div class="card"><div class="row"><div class="av">☕</div><div style="flex:1"><b style="font-size:14px">How did you sleep?</b><br><small>Takes about 20 seconds</small></div><div class="btn">Check in</div></div></div>
+ <div class="card"><div class="row"><div class="av">💡</div><div style="flex:1"><b style="font-size:14px">Suggestion</b><br><small>You wake about 45 min later than planned. Plan 8 h 45 min?</small></div></div><div class="row" style="margin-top:8px"><div class="btn">Accept</div><div class="btn g">No thanks</div></div></div>
+ <div class="card composer"><div class="av">＋</div><div class="pill">What do you need to do this weekend?</div></div>
+</div><div class="tabs"><div class="tab on"><div class="ic">◉</div>Now</div><div class="tab"><div class="ic">▤</div>Day</div><div class="tab"><div class="ic">▦</div>Week</div><div class="tab"><div class="ic">☾</div>Days off</div><div class="tab"><div class="ic">⚙</div>Settings</div></div></div>
+<div class="cap"><b>1. Feed</b>Light gray page, white cards stacked like a social feed. Hero card on top, check-in, suggestion and a "post a task" bar below. Icon tab bar.<i>Best for: familiar, zero learning. Tradeoff: bright in a dark room, so it needs a strong dark mode.</i></div></div>
+
+<div class="col"><div class="phone p2"><div class="body"><div style="text-align:center;font-size:13px;color:#9db8ff;margin-top:6px">Tuesday · 10:01 PM</div>
+ <div class="dial"><div class="in"><small>PRE-SHIFT</small><b>Leave in<br>39 min</b><span>at 10:40 PM</span></div></div>
+ <div style="text-align:center;font-size:11px;color:#8a93b0;margin-top:6px">outer ring = your 24 hours: ● sleep ● shift</div>
+ <div class="sheet"><div class="r"><span>Leave for work</span><span>10:40 PM</span></div><div class="r"><span>Caffeine cutoff</span><span>3:45 AM</span></div><div class="r"><span>Wind-down</span><span>7:15 AM</span></div></div>
+</div><div class="tabs"><div class="tab on"><div class="ic">◉</div>Now</div><div class="tab"><div class="ic">▤</div>Day</div><div class="tab"><div class="ic">▦</div>Week</div><div class="tab"><div class="ic">☾</div>Days off</div><div class="tab"><div class="ic">⚙</div>Settings</div></div></div>
+<div class="cap"><b>2. Night dial</b>Dark first. A 24-hour ring shows your sleep and shift as arcs, with the countdown in the middle. Next three actions in a card below.<i>Best for: seeing the whole rhythm at a glance. Tradeoff: the dial is the hardest to build well and needs a short explanation.</i></div></div>
+
+<div class="col"><div class="phone p3"><h3>Today</h3><div class="date">Tuesday, Jan 6</div><div class="body" style="padding:0"><div class="tl">
+ <div class="st past"><div class="dot done">✓</div><div><b>Wake up</b><small>5:45 PM</small></div></div>
+ <div class="st past"><div class="dot done">✓</div><div><b>Pre-shift meal</b><small>7:10 PM</small></div></div>
+ <div class="st"><div class="dot now">●</div><div class="nowcard"><small>NOW · PRE-SHIFT</small><b>Leave in 39 min</b></div></div>
+ <div class="st"><div class="dot">🚗</div><div><b>Shift 11 PM to 7 AM</b><small>commute 15 min</small></div></div>
+ <div class="st"><div class="dot">☕</div><div><b>Caffeine cutoff</b><small>3:45 AM</small></div></div>
+ <div class="st"><div class="dot">🌙</div><div><b>Sleep</b><small>9:45 AM to 5:45 PM</small></div></div>
+</div></div><div class="tabs"><div class="tab on"><div class="ic">◉</div>Today</div><div class="tab"><div class="ic">▦</div>Week</div><div class="tab"><div class="ic">☾</div>Days off</div><div class="tab"><div class="ic">⚙</div>Settings</div></div></div>
+<div class="cap"><b>3. Checklist timeline</b>One vertical day: done steps get a green check, "now" is highlighted, the rest is queued. Feels like a habit tracker. Merges Now and Day into one tab (4 tabs).<i>Best for: "what do I do next" at a glance. Tradeoff: the countdown is smaller; long days scroll.</i></div></div>
+
+<div class="col"><div class="phone p4"><div class="body"><div class="moon">🌙</div><div class="lab">NEXT UP</div><div class="h">Leave for<br>work</div><div class="t">in 39 minutes · 10:40 PM</div><div class="go">Got it</div><div class="snz">Remind me in 10 min</div>
+ <div class="dots"><i class="on"></i><i></i><i></i><i></i></div><div style="font-size:11px;color:#8b93c9;margin-top:4px">swipe for what comes after</div>
+</div><div class="tabs"><div class="tab on"><div class="ic">◉</div>Now</div><div class="tab"><div class="ic">▤</div>Plan</div><div class="tab"><div class="ic">☾</div>Days off</div><div class="tab"><div class="ic">⚙</div>Settings</div></div></div>
+<div class="cap"><b>4. One thing at a time</b>A calm full-screen card with only the next action, one big button, swipe for the next one. Like a meditation app.<i>Best for: tired, half-awake users at 3 AM. Tradeoff: least information on screen; power users tap into Plan for the rest.</i></div></div>
+
+<div class="col"><div class="phone p5"><div class="body"><h3>Good evening</h3><div class="bento">
+ <div class="tile t1 w2"><small>PRE-SHIFT</small><b>Leave in 39 min</b><span>at 10:40 PM</span></div>
+ <div class="tile t2"><small>CAFFEINE</small><b>3:45 AM</b><span>last call</span></div>
+ <div class="tile t3"><small>NEXT SLEEP</small><b>9:45 AM</b><span>8 h plan</span></div>
+ <div class="tile t4"><small>THIS WEEKEND</small><b>3 tasks</b><span>Sat 6:15 PM first</span></div>
+ <div class="tile t5"><small>CHECK-IN</small><b>20 sec</b><span>tap to start</span></div>
+</div></div><div class="tabs"><div class="tab on"><div class="ic">◉</div>Home</div><div class="tab"><div class="ic">▤</div>Day</div><div class="tab"><div class="ic">▦</div>Week</div><div class="tab"><div class="ic">☾</div>Days off</div><div class="tab"><div class="ic">⚙</div>Settings</div></div></div>
+<div class="cap"><b>5. Tiles</b>Colorful rounded tiles, like iPhone widgets. Each tile is one number you can tap into. Looks like a modern app and later maps to a home screen widget.<i>Best for: scannable, feels premium. Tradeoff: no single obvious next step; the hero tile has to carry it.</i></div></div>
+
+</div></body></html>
