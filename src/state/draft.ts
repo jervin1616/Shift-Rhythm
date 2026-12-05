@@ -1,4 +1,4 @@
-import { addDays } from '../engine';
+import { DEFAULT_PREFS, ONBOARDING_DEFAULTS, addDays } from '../engine';
 import type { LocalDate, Prefs, ShiftPattern, ShiftTimes, Weekday } from '../engine';
 
 /** What the user is editing during onboarding, before it becomes a pattern. */
@@ -22,15 +22,15 @@ export const WEEKDAY_NAMES = [
 export function defaultDraft(today: LocalDate): Draft {
   return {
     kind: 'fixed',
-    fixedDays: [1, 2, 3, 4, 5],
-    times: { start: '23:00', end: '07:00' },
-    onDays: 4,
-    offDays: 3,
+    fixedDays: [...ONBOARDING_DEFAULTS.fixedDays],
+    times: { ...ONBOARDING_DEFAULTS.shiftTimes },
+    onDays: ONBOARDING_DEFAULTS.cycleOnDays,
+    offDays: ONBOARDING_DEFAULTS.cycleOffDays,
     cycleStart: today,
     perDay: {},
-    commuteMin: 15,
-    settleMin: 90,
-    sleepLengthMin: 480,
+    commuteMin: DEFAULT_PREFS.commuteMin,
+    settleMin: DEFAULT_PREFS.settleMin,
+    sleepLengthMin: DEFAULT_PREFS.sleepLengthMin,
   };
 }
 

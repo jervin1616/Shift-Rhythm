@@ -3,7 +3,7 @@
 Resume here in any new session. Read CLAUDE.md first.
 
 ## Current phase
-Phase 5 — Core screens (in progress: Today done; Week, Days off, Settings still placeholders)
+Coach build (see COACH_SPEC.md): stage 1 rules engine DONE; next stage 2 Now/Next screen
 
 ## Done
 - CLAUDE.md, PROGRESS.md, BACKLOG.md created.
@@ -47,6 +47,12 @@ Phase 5 — Core screens (in progress: Today done; Week, Days off, Settings stil
 - Bugs found by looking at screenshots and measuring boxes: marker covered the shift title; lane widths wrong on web; time text clipped. All fixed.
 - NOT verified: Today on the iPhone, VoiceOver, Dynamic Type. Week, Days off and Settings editing not built yet.
 - Backlog added: appointments/meetings/recurring tasks (first post-launch candidate), month grid view.
+
+## Coach stage 1 results (verified in cloud container; engine only, UI unchanged)
+- Owner converted the product to a coach and approved the plan (COACH_SPEC.md). Owner chose adaptation + weekly summary PRE-launch.
+- New src/engine/config.ts holds every constant (replaces defaults.ts); new coach.ts (phases + next action with countdown); plan.ts rewritten to the spec formulas; event kinds now: shift, sleep, wake, leave, caffeine_cutoff, wind_down, first_meal, pre_shift_meal, shift_meal, post_shift_snack. Meal toggles added to prefs.
+- Tests for: standard 11 PM-7 AM, day shift, 12-hour shift, long commute, midnight-crossing sleep, meal toggles/gap, 9 Now/Next phase cases. 98 tests pass; tsc and lint exit 0. Flip chain unchanged until stage 7 (test for work week -> off nights -> back comes then).
+- Not verified on phone (no UI change yet). Old saved state still loads (prefs keys unchanged).
 
 ## Next
 - Phase 5b: Week view (calendar-style), Days off (flip planner with adjustable hours per day), Settings (edit schedule and every adjustable default, privacy/support links placeholders, disclaimer). Then VoiceOver and Dynamic Type check.

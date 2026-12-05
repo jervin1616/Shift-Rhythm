@@ -8,16 +8,16 @@ describe('getting home to asleep (settle time)', () => {
     expect(fmt(sleep.start)).toBe('2026-01-06 08:45'); // 07:00 + 15 commute + 90
   });
 
-  it('honors a 2.5 hour settle: asleep 09:45, wind-down 09:15 (after arriving home)', () => {
+  it('honors a 2.5 hour settle: asleep 09:45, wind-down 09:00 (after arriving home)', () => {
     const events = buildTimeline(
       { pattern: NIGHTS_MON_FRI, prefs: { commuteMin: 15, settleMin: 150 } }, '2026-01-06', 1,
     );
     expect(fmt(of(events, 'sleep')[0].start)).toBe('2026-01-06 09:45');
-    expect(fmt(of(events, 'wind_down')[0].start)).toBe('2026-01-06 09:15');
+    expect(fmt(of(events, 'wind_down')[0].start)).toBe('2026-01-06 09:00');
   });
 
   it('never fires wind-down before getting home', () => {
-    // settle 15 min < wind-down 30 min: old behavior fired at 07:00, before the 07:15 arrival.
+    // settle 15 min < wind-down 45 min: unclamped it would fire at 06:45, before the 07:15 arrival.
     const events = buildTimeline(
       { pattern: NIGHTS_MON_FRI, prefs: { commuteMin: 15, settleMin: 15 } }, '2026-01-06', 1,
     );

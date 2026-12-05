@@ -64,3 +64,6 @@ The schedule engine is pure TypeScript with NO UI code, so it is unit-testable.
 - Apple Developer enrollment is deferred until the owner has used the product themselves (target gate: end of Phase 6, after about a week of real use on their own shifts). Coach pushed back: Phase 7 (paywall) and TestFlight are blocked until enrollment, and enrollment problems are found late. Owner accepted that cost.
 - Until enrollment: build and test with Expo Go on iPhone and as a web build for sharing with coworkers. Web is a test harness only, not a platform. Notifications and RevenueCat do not work on web, so those are tested on the phone (notifications) and in Phase 7 (purchases).
 - Free prep to do now: Apple ID with two-factor on, legal name matches government ID.
+
+## Scope change (owner-approved 2026-12-05): coach product
+The locked v1 scope above is EXTENDED by COACH_SPEC.md (Now/Next home, rules engine with all constants in src/engine/config.ts, check-in, adaptation, richer reminders, weekly summary, transition engine). Read COACH_SPEC.md first. Where they conflict, COACH_SPEC.md wins. Everything else still goes to BACKLOG.md. Adaptation and weekly summary are PRE-LAUNCH by owner decision.

@@ -78,15 +78,7 @@ export function layoutDay(events: PlanEvent[], date: LocalDate, hourHeight: numb
   return items;
 }
 
-/** '2 h 15 min', '45 min', or 'less than 1 min'. */
-export function formatCountdown(ms: number): string {
-  const totalMin = Math.floor(ms / 60000);
-  if (totalMin < 1) return 'less than 1 min';
-  const h = Math.floor(totalMin / 60);
-  const m = totalMin % 60;
-  if (h === 0) return `${m} min`;
-  return m === 0 ? `${h} h` : `${h} h ${m} min`;
-}
+export { formatCountdown } from '../engine';
 
 /** '12 AM', '1 AM', ... for hour rows. */
 export function hourLabel(hour: number): string {

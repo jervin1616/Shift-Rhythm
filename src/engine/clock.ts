@@ -23,3 +23,10 @@ export function formatDuration(minutes: number): string {
   if (h === 0) return `${m} min`;
   return m === 0 ? `${h} h` : `${h} h ${m} min`;
 }
+
+/** Milliseconds to text: '2 h 15 min', '45 min', or 'less than 1 min'. */
+export function formatCountdown(ms: number): string {
+  const totalMin = Math.floor(ms / 60000);
+  if (totalMin < 1) return 'less than 1 min';
+  return formatDuration(totalMin);
+}

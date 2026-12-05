@@ -1,9 +1,12 @@
 export * from './types';
-export { DEFAULT_PREFS, resolvePrefs } from './defaults';
+export { DEFAULT_PREFS, ONBOARDING_DEFAULTS, PHASES, NIGHT_SHIFT_MIDPOINT, resolvePrefs } from './config';
 export { shiftOn, shiftsBetween, shiftTimesOn, isNightShift } from './pattern';
-export { buildTimeline, eventsOverlappingDay, groupByDay, nextSleep } from './plan';
+export { buildTimeline, computePlan, eventsOverlappingDay, groupByDay, leaveTime, nextSleep } from './plan';
+export type { PlanData, SleepBlock } from './plan';
+export { ACTION_LABEL, PHASE_LABEL, getNowNext } from './coach';
+export type { NextAction, NowNext, Phase } from './coach';
 export type { NextSleep } from './plan';
 export { addDays, atMinutes, toLocalDate, weekdayOf } from './dates';
 export { formatClock, wrapMinutes } from './time';
-export { addClockMinutes, formatClock12, formatDuration } from './clock';
+export { addClockMinutes, formatClock12, formatCountdown, formatDuration } from './clock';
 export { addDays as addCalendarDays } from './dates';

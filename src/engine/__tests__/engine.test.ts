@@ -34,12 +34,6 @@ describe('fixed nights (23:00-07:00, Mon-Fri starts)', () => {
     expect(fmt(of(day, 'wind_down')[0].start)).toBe('2026-01-06 07:15');
   });
 
-  it('puts the main meal 60 min after waking and the snack 4h later', () => {
-    const day = groupByDay(events).get('2026-01-06')!;
-    expect(fmt(of(day, 'main_meal')[0].start)).toBe('2026-01-06 16:45');
-    expect(fmt(of(day, 'snack')[0].start)).toBe('2026-01-06 20:45');
-  });
-
   it('honors adjustable defaults (10h sleep, 4h caffeine cutoff)', () => {
     const custom = buildTimeline(
       { pattern: NIGHTS_MON_FRI, prefs: { ...TEST_PREFS, sleepLengthMin: 600, caffeineCutoffBeforeSleepMin: 240 } },
@@ -127,16 +121,7 @@ describe('day-off flip', () => {
   });
 });
 
-describe('meal cutoff and next sleep countdown', () => {
-  it('skips meals that land inside the pre-sleep cutoff window', () => {
-    const events = buildTimeline(
-      { pattern: NIGHTS_MON_FRI, prefs: { ...TEST_PREFS, mealCutoffBeforeSleepMin: 900 } },
-      '2026-01-06', 1,
-    );
-    // Next sleep starts 07:45 next day; 15h cutoff means last meal by 16:45.
-    expect(of(events, 'main_meal')).toHaveLength(1);
-    expect(of(events, 'snack')).toHaveLength(0);
-  });
+describe('next sleep countdown', () => {
   it('finds the next sleep block and counts down to it', () => {
     const events = buildTimeline({ pattern: NIGHTS_MON_FRI, prefs: TEST_PREFS }, '2026-01-05', 3);
     const now = new Date(2026, 0, 6, 5, 45); // Tue 05:45, mid-shift

@@ -1,3 +1,4 @@
+import { NIGHT_SHIFT_MIDPOINT } from './config';
 import { addDays, atMinutes, daysBetween, parseClock, weekdayOf } from './dates';
 import type { LocalDate, Shift, ShiftPattern, ShiftTimes } from './types';
 
@@ -38,8 +39,8 @@ export function shiftsBetween(pattern: ShiftPattern, from: LocalDate, to: LocalD
 }
 
 /**
- * A shift counts as a night shift when its wall-clock midpoint is between
- * 20:00 and 08:00. Night shifts anchor sleep AFTER the shift; other shifts
+ * A shift counts as a night shift when its wall-clock midpoint is inside the
+ * NIGHT_SHIFT_MIDPOINT window in config.ts. Night shifts anchor sleep AFTER the shift; other shifts
  * anchor sleep BEFORE it.
  */
 export function isNightShift(shift: Shift): boolean {
@@ -47,5 +48,5 @@ export function isNightShift(shift: Shift): boolean {
   const endMin = shift.end.getHours() * 60 + shift.end.getMinutes();
   const wallDuration = (((endMin - startMin) % 1440) + 1440) % 1440 || 1440;
   const mid = (startMin + wallDuration / 2) % 1440;
-  return mid >= 1200 || mid < 480;
+  return mid >= NIGHT_SHIFT_MIDPOINT.fromMin || mid < NIGHT_SHIFT_MIDPOINT.toMin;
 }

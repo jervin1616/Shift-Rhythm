@@ -42,11 +42,12 @@ function isPattern(v: unknown): v is ShiftPattern {
   return false;
 }
 
-const PREF_KEYS: (keyof Prefs)[] = [
-  'commuteMin', 'sleepLengthMin', 'settleMin', 'wakeBufferMin',
-  'caffeineCutoffBeforeSleepMin', 'windDownBeforeSleepMin', 'mainMealAfterWakeMin',
-  'snackAfterMainMealMin', 'mealCutoffBeforeSleepMin', 'flipMinutesPerDay',
+const NUMBER_PREF_KEYS: (keyof Prefs)[] = [
+  'commuteMin', 'sleepLengthMin', 'settleMin', 'windDownMin', 'leaveBufferMin', 'wakeBufferMin',
+  'caffeineCutoffBeforeSleepMin', 'firstMealAfterWakeMin', 'preShiftMealBeforeLeaveMin',
+  'shiftMealAfterStartMin', 'postShiftSnackAfterHomeMin', 'minMealGapMin', 'flipMinutesPerDay',
 ];
+const BOOLEAN_PREF_KEYS: (keyof Prefs)[] = ['firstMealOn', 'preShiftMealOn', 'shiftMealOn', 'postShiftSnackOn'];
 
 function cleanPrefs(v: unknown): Partial<Prefs> | null {
   if (v === undefined) return {};
@@ -56,7 +57,10 @@ function cleanPrefs(v: unknown): Partial<Prefs> | null {
     if (k === 'normalSleepStart') {
       if (typeof val !== 'string' || !CLOCK.test(val)) return null;
       out.normalSleepStart = val;
-    } else if ((PREF_KEYS as string[]).includes(k)) {
+    } else if ((BOOLEAN_PREF_KEYS as string[]).includes(k)) {
+      if (typeof val !== 'boolean') return null;
+      (out as Record<string, boolean>)[k] = val;
+    } else if ((NUMBER_PREF_KEYS as string[]).includes(k)) {
       if (typeof val !== 'number' || !Number.isFinite(val) || val < 0) return null;
       (out as Record<string, number>)[k] = val;
     }

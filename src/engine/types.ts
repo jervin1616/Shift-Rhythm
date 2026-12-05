@@ -24,22 +24,34 @@ export interface Shift {
   end: Date;
 }
 
-/** Every value is an ADJUSTABLE DEFAULT. Minutes unless noted. */
+/** Every value is an ADJUSTABLE DEFAULT. Minutes unless noted. Defaults live in config.ts. */
 export interface Prefs {
   /** One-way commute. */
   commuteMin: number;
+  /** Sleep need. */
   sleepLengthMin: number;
   /** Time between getting home and being asleep, after a night shift. */
   settleMin: number;
-  /** Wake this long before leaving for a non-night shift. */
+  /** Last part of that time that is the wind-down reminder window. */
+  windDownMin: number;
+  /** Extra minutes before the commute to get out the door. */
+  leaveBufferMin: number;
+  /** Non-night shifts: wake this long before leaving. */
   wakeBufferMin: number;
   caffeineCutoffBeforeSleepMin: number;
-  windDownBeforeSleepMin: number;
-  mainMealAfterWakeMin: number;
-  snackAfterMainMealMin: number;
-  /** No meal or snack planned inside this window before the next sleep. */
-  mealCutoffBeforeSleepMin: number;
-  /** Day-off flip: how far the sleep start moves each day. */
+  firstMealAfterWakeMin: number;
+  /** Big pre-shift meal is this long before leaving. */
+  preShiftMealBeforeLeaveMin: number;
+  shiftMealAfterStartMin: number;
+  /** Post-shift snack is this long after getting home. */
+  postShiftSnackAfterHomeMin: number;
+  /** Drop the first meal when the pre-shift meal is closer than this. */
+  minMealGapMin: number;
+  firstMealOn: boolean;
+  preShiftMealOn: boolean;
+  shiftMealOn: boolean;
+  postShiftSnackOn: boolean;
+  /** Day-off flip: how far the sleep start moves each day. Replaced by the transition engine in stage 7. */
   flipMinutesPerDay: number;
   /** Day-off flip target sleep start, 'HH:MM'. */
   normalSleepStart: string;
@@ -48,10 +60,14 @@ export interface Prefs {
 export type EventKind =
   | 'shift'
   | 'sleep'
+  | 'wake'
+  | 'leave'
   | 'caffeine_cutoff'
   | 'wind_down'
-  | 'main_meal'
-  | 'snack';
+  | 'first_meal'
+  | 'pre_shift_meal'
+  | 'shift_meal'
+  | 'post_shift_snack';
 
 export interface PlanEvent {
   kind: EventKind;

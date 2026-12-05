@@ -17,16 +17,24 @@ export type KindColor = { bg: string; fg: string };
 const kindsLight = {
   sleep: { bg: '#1E3A8A', fg: '#FFFFFF' },
   shift: { bg: '#92400E', fg: '#FFFFFF' },
-  main_meal: { bg: '#166534', fg: '#FFFFFF' },
-  snack: { bg: '#166534', fg: '#FFFFFF' },
+  wake: { bg: '#0F766E', fg: '#FFFFFF' },
+  leave: { bg: '#92400E', fg: '#FFFFFF' },
+  first_meal: { bg: '#166534', fg: '#FFFFFF' },
+  pre_shift_meal: { bg: '#166534', fg: '#FFFFFF' },
+  shift_meal: { bg: '#166534', fg: '#FFFFFF' },
+  post_shift_snack: { bg: '#166534', fg: '#FFFFFF' },
   caffeine_cutoff: { bg: '#9F1239', fg: '#FFFFFF' },
   wind_down: { bg: '#5B21B6', fg: '#FFFFFF' },
 } as const;
 const kindsDark = {
   sleep: { bg: '#93B4FF', fg: '#0B0F1A' },
   shift: { bg: '#FBBF77', fg: '#0B0F1A' },
-  main_meal: { bg: '#86EFAC', fg: '#0B0F1A' },
-  snack: { bg: '#86EFAC', fg: '#0B0F1A' },
+  wake: { bg: '#5EEAD4', fg: '#0B0F1A' },
+  leave: { bg: '#FBBF77', fg: '#0B0F1A' },
+  first_meal: { bg: '#86EFAC', fg: '#0B0F1A' },
+  pre_shift_meal: { bg: '#86EFAC', fg: '#0B0F1A' },
+  shift_meal: { bg: '#86EFAC', fg: '#0B0F1A' },
+  post_shift_snack: { bg: '#86EFAC', fg: '#0B0F1A' },
   caffeine_cutoff: { bg: '#FDA4AF', fg: '#0B0F1A' },
   wind_down: { bg: '#C4B5FD', fg: '#0B0F1A' },
 } as const;
