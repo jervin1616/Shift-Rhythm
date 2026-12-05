@@ -3,7 +3,7 @@
 Resume here in any new session. Read CLAUDE.md first.
 
 ## Current phase
-Coach build (see COACH_SPEC.md): stage 1 rules engine DONE; next stage 2 Now/Next screen
+Coach build (see COACH_SPEC.md): stages 1-8 BUILT in the cloud and tested in a browser build. NOT yet confirmed on the iPhone. Next: owner phone test, then fixes.
 
 ## Done
 - CLAUDE.md, PROGRESS.md, BACKLOG.md created.
@@ -54,7 +54,20 @@ Coach build (see COACH_SPEC.md): stage 1 rules engine DONE; next stage 2 Now/Nex
 - Tests for: standard 11 PM-7 AM, day shift, 12-hour shift, long commute, midnight-crossing sleep, meal toggles/gap, 9 Now/Next phase cases. 98 tests pass; tsc and lint exit 0. Flip chain unchanged until stage 7 (test for work week -> off nights -> back comes then).
 - Not verified on phone (no UI change yet). Old saved state still loads (prefs keys unchanged).
 
+## Coach stages 2-8 results (owner asked for all stages built in one go, questions at the end)
+- Verified in the cloud: 136 jest tests, tsc, lint, web build, and a headless-browser run of 20 checks (check-in flow, adaptation accept and dismiss, week summary, days off, task suggest and schedule, settings persist, edit schedule). No console errors.
+- Stage 2 Now tab: phase label above a big countdown, next action, "Then" line, full day behind one tap (Day tab). Check-in, suggestion and reminder prompts appear as cards on this tab.
+- Stage 7 transition engine: default style "stay nocturnal" from the owner's real weekend (off-night sleep 04:00, last off night 05:00, 8 h sleep, 90 min nap ending 90 min before leaving). Old gradual flip kept as a selectable style. Both styles and all numbers adjustable on the Days off tab.
+- Stage 3 check-in: wake time pre-filled (0 taps if on plan), quality, energy, followed = 3 taps + Save. Saved on device.
+- Stage 5 adaptation: after 3 check-ins since the last answer, ONE suggestion (earlier caffeine cutoff if quality averages 2.5 or lower; otherwise longer or shorter sleep if wake drifts 30+ min). Accept applies it, "No thanks" keeps the plan, never silent. Constants in config.ts ADAPT.
+- Stage 6 weekly summary: Week tab, last 7 days, plain numbers. Sleep hours are ESTIMATED from planned sleep start to actual wake.
+- Stage 4 reminders: 8 types, per-type toggles, quiet while scheduled to sleep, max 6/day by priority, rolling 7-day window, up to 60 pending, permission asked only when the user turns reminders on. Checked: expo-notifications ~58.1.11 installed from Expo's bundled versions; DATE trigger type confirmed in the package types. NOT confirmed on a phone. Web build skips notifications.
+- Stage 8 weekend tasks: Days off tab. Title + length, coach suggests the first awake slot on a day with no shift start (never over sleep, wind-down, nap, shift or commute), user accepts, asks for another time, marks done, or removes. Scheduled tasks show on Day and Week. Starter list of 5 on request.
+- Settings: edit schedule (opens setup pre-filled), adjustable defaults, meal toggles, reminders, disclaimer, privacy/support placeholders, delete all data. Saved data from older builds still loads (new fields default).
+- Known limits: reminders cannot react to events and go stale if the app is not opened for about a week; privacy and support links are placeholders until URLs exist; no RevenueCat or paywall yet (needs Apple enrollment).
+
 ## Next
+- Owner: pull, run on iPhone via Expo Go, report what is wrong or confusing (README has commands). Specifically test: Now tab, check-in, reminders permission prompt and one real reminder, Days off plan vs your real weekend, a task suggestion.
 - Phase 5b: Week view (calendar-style), Days off (flip planner with adjustable hours per day), Settings (edit schedule and every adjustable default, privacy/support links placeholders, disclaimer). Then VoiceOver and Dynamic Type check.
 - Owner: run on Mac + Expo Go and confirm the screen (README has the commands).
 - Phase 3: schedule engine + tests.

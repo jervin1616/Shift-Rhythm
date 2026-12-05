@@ -11,6 +11,13 @@ import { useColors, useKindColors } from '../../theme/colors';
 
 const MIN_DAY = 1440;
 
+function rangeText(e: PlanEvent, dayStart: number): string {
+  const end = e.end as Date;
+  if (e.start.getTime() < dayStart) return `${e.label}: until ${formatTimeCompact(end)} (started the day before)`;
+  if (end.getTime() > dayStart + MIN_DAY * 60000) return `${e.label}: from ${formatTimeCompact(e.start)} (continues next day)`;
+  return `${e.label}: ${formatTimeCompact(e.start)} to ${formatTimeCompact(end)}`;
+}
+
 function DayRow({ date, events, today }: { date: string; events: PlanEvent[]; today: boolean }) {
   const c = useColors();
   const kinds = useKindColors();
@@ -52,7 +59,7 @@ function DayRow({ date, events, today }: { date: string; events: PlanEvent[]; to
       </View>
       {ranges.map((e, i) => (
         <Text key={i} style={[styles.line, { color: c.text }]}>
-          {e.label}: {formatTimeCompact(e.start)} to {formatTimeCompact(e.end as Date)}
+          {rangeText(e, dayStart)}
         </Text>
       ))}
       {ranges.length === 0 ? <Text style={[styles.line, { color: c.muted }]}>Free day</Text> : null}
@@ -113,8 +120,8 @@ const styles = StyleSheet.create({
   row: { borderRadius: 14, borderWidth: 2, padding: 12, gap: 6 },
   dayName: { fontSize: 18, fontWeight: '800' },
   bar: { height: 18, borderRadius: 6, borderWidth: 1, overflow: 'hidden' },
-  axis: { flexDirection: 'row', justifyContent: 'space-between' },
-  axisText: { fontSize: 12 },
+  axis: { flexDirection: 'row' },
+  axisText: { fontSize: 12, width: '25%' },
   line: { fontSize: 16 },
   sugg: { fontSize: 18, fontWeight: '700', marginTop: 4 },
 });

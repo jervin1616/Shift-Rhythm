@@ -33,7 +33,7 @@ One shift pattern per user (fixed days, cycle, or custom per-day all stay), loca
 - Local notifications are scheduled ahead (rolling window, iOS caps ~64 pending) and cannot react to events; a stale plan if the app is not opened for days.
 - Adaptation and weekly summary are built PRE-LAUNCH (owner decision, coach had recommended post-launch). They are tested on synthetic data; real validation needs the owner's own check-ins for ~2 weeks during Phases 7-9.
 
-## Stages
+## Stages (status 2026-12-05: all built, awaiting phone test; see PROGRESS.md)
 1. Rules engine + config (DONE, see PROGRESS.md) 2. Now/Next screen 3. Check-in 4. Reminders 5. Adaptation 6. Weekly summary 7. Transition engine (coach suggests moving it earlier because stage 2 needs the first-night-back nap).
 After each stage: tell owner what to test on the phone and wait for confirmation.
 
