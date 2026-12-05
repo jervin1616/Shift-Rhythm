@@ -1,4 +1,5 @@
-import type { Prefs, ShiftPattern, ShiftTimes } from '../engine';
+import { DEFAULT_REMINDER_SETTINGS } from '../engine';
+import type { CheckIn, Prefs, ReminderSettings, ReminderType, ShiftPattern, ShiftTimes, Suggestion, Task } from '../engine';
 import type { KeyValueStore } from './kv.types';
 
 export const APP_STATE_KEY = 'app_state';
@@ -9,7 +10,18 @@ export interface AppState {
   version: typeof APP_STATE_VERSION;
   pattern: ShiftPattern;
   prefs: Partial<Prefs>;
+  checkins: CheckIn[];
+  suggestions: Suggestion[];
+  tasks: Task[];
+  reminders: ReminderSettings;
 }
+
+export const EMPTY_EXTRAS: Pick<AppState, 'checkins' | 'suggestions' | 'tasks' | 'reminders'> = {
+  checkins: [],
+  suggestions: [],
+  tasks: [],
+  reminders: DEFAULT_REMINDER_SETTINGS,
+};
 
 const CLOCK = /^([01]?\d|2[0-3]):[0-5]\d$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -46,17 +58,22 @@ const NUMBER_PREF_KEYS: (keyof Prefs)[] = [
   'commuteMin', 'sleepLengthMin', 'settleMin', 'windDownMin', 'leaveBufferMin', 'wakeBufferMin',
   'caffeineCutoffBeforeSleepMin', 'firstMealAfterWakeMin', 'preShiftMealBeforeLeaveMin',
   'shiftMealAfterStartMin', 'postShiftSnackAfterHomeMin', 'minMealGapMin', 'flipMinutesPerDay',
+  'napMin', 'napEndBeforeLeaveMin',
 ];
-const BOOLEAN_PREF_KEYS: (keyof Prefs)[] = ['firstMealOn', 'preShiftMealOn', 'shiftMealOn', 'postShiftSnackOn'];
+const BOOLEAN_PREF_KEYS: (keyof Prefs)[] = ['firstMealOn', 'preShiftMealOn', 'shiftMealOn', 'postShiftSnackOn', 'napOn'];
+const CLOCK_PREF_KEYS = ['normalSleepStart', 'offNightSleepStart', 'lastOffNightSleepStart'] as const;
 
 function cleanPrefs(v: unknown): Partial<Prefs> | null {
   if (v === undefined) return {};
   if (!isObject(v)) return null;
   const out: Partial<Prefs> = {};
   for (const [k, val] of Object.entries(v)) {
-    if (k === 'normalSleepStart') {
+    if ((CLOCK_PREF_KEYS as readonly string[]).includes(k)) {
       if (typeof val !== 'string' || !CLOCK.test(val)) return null;
-      out.normalSleepStart = val;
+      (out as Record<string, string>)[k] = val;
+    } else if (k === 'offDayStyle') {
+      if (val !== 'nocturnal' && val !== 'flip') return null;
+      out.offDayStyle = val;
     } else if ((BOOLEAN_PREF_KEYS as string[]).includes(k)) {
       if (typeof val !== 'boolean') return null;
       (out as Record<string, boolean>)[k] = val;
@@ -67,6 +84,43 @@ function cleanPrefs(v: unknown): Partial<Prefs> | null {
     // Unknown keys are dropped.
   }
   return out;
+}
+
+const ISO = (v: unknown): v is string => typeof v === 'string' && !Number.isNaN(Date.parse(v));
+const rating = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v) && v >= 1 && v <= 5;
+
+function listOf<T>(v: unknown, ok: (x: unknown) => x is T): T[] {
+  return Array.isArray(v) ? v.filter(ok) : [];
+}
+const isCheckIn = (x: unknown): x is CheckIn =>
+  isObject(x) && typeof x.date === 'string' && DATE.test(x.date) && ISO(x.at) && ISO(x.plannedSleepStart)
+  && ISO(x.plannedWake) && ISO(x.actualWake) && rating(x.quality) && rating(x.energy)
+  && (x.followed === 'yes' || x.followed === 'partly' || x.followed === 'no');
+const isSuggestion = (x: unknown): x is Suggestion =>
+  isObject(x) && typeof x.id === 'string' && typeof x.text === 'string' && ISO(x.createdAt)
+  && (x.type === 'sleep_longer' || x.type === 'sleep_shorter' || x.type === 'earlier_cutoff')
+  && (x.status === 'open' || x.status === 'accepted' || x.status === 'dismissed') && isObject(x.change);
+const isTask = (x: unknown): x is Task =>
+  isObject(x) && typeof x.id === 'string' && typeof x.title === 'string' && typeof x.done === 'boolean'
+  && (x.durationMin === null || (typeof x.durationMin === 'number' && x.durationMin > 0))
+  && (x.scheduledAt === null || ISO(x.scheduledAt)) && typeof x.skipCount === 'number';
+
+function cleanReminders(v: unknown): ReminderSettings {
+  const d = DEFAULT_REMINDER_SETTINGS;
+  if (!isObject(v)) return d;
+  const types = { ...d.types };
+  if (isObject(v.types)) {
+    for (const k of Object.keys(types) as ReminderType[]) {
+      if (typeof v.types[k] === 'boolean') types[k] = v.types[k] as boolean;
+    }
+  }
+  return {
+    enabled: v.enabled === true,
+    promptDismissed: v.promptDismissed === true,
+    types,
+    sunrise: typeof v.sunrise === 'string' && CLOCK.test(v.sunrise) ? v.sunrise : d.sunrise,
+    sunset: typeof v.sunset === 'string' && CLOCK.test(v.sunset) ? v.sunset : d.sunset,
+  };
 }
 
 /** Parse saved text. Returns null for missing, corrupt or unknown-version data. */
@@ -83,7 +137,15 @@ export function parseAppState(raw: string | null): AppState | null {
   }
   const prefs = cleanPrefs(data.prefs);
   if (!prefs) return null;
-  return { version: APP_STATE_VERSION, pattern: data.pattern, prefs };
+  return {
+    version: APP_STATE_VERSION,
+    pattern: data.pattern,
+    prefs,
+    checkins: listOf(data.checkins, isCheckIn),
+    suggestions: listOf(data.suggestions, isSuggestion),
+    tasks: listOf(data.tasks, isTask),
+    reminders: cleanReminders(data.reminders),
+  };
 }
 
 export function createAppStateRepo(store: KeyValueStore) {
@@ -91,8 +153,8 @@ export function createAppStateRepo(store: KeyValueStore) {
     async load(): Promise<AppState | null> {
       return parseAppState(await store.get(APP_STATE_KEY));
     },
-    async save(state: Omit<AppState, 'version'>): Promise<AppState> {
-      const full: AppState = { version: APP_STATE_VERSION, ...state };
+    async save(state: Pick<AppState, 'pattern' | 'prefs'> & Partial<Omit<AppState, 'version'>>): Promise<AppState> {
+      const full: AppState = { ...EMPTY_EXTRAS, ...state, version: APP_STATE_VERSION };
       await store.set(APP_STATE_KEY, JSON.stringify(full));
       return full;
     },

@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 
-import { createAppStateRepo } from '../db/appState';
+import { EMPTY_EXTRAS, createAppStateRepo } from '../db/appState';
 import type { AppState } from '../db/appState';
 import { kv } from '../db/kv';
 import type { KeyValueStore } from '../db/kv.types';
@@ -14,7 +14,10 @@ interface AppContextValue {
   /** Set when saved data could not be read. The app starts fresh. */
   loadError: string | null;
   appState: AppState | null;
-  saveAppState: (s: Omit<AppState, 'version'>) => Promise<void>;
+  /** Save the schedule and prefs. Check-ins, tasks and reminder settings are kept. */
+  saveAppState: (s: Pick<AppState, 'pattern' | 'prefs'> & Partial<AppState>) => Promise<void>;
+  /** Change any saved part (check-ins, tasks, prefs, reminders...). */
+  updateAppState: (patch: Partial<Omit<AppState, 'version'>>) => Promise<void>;
   resetAppState: () => Promise<void>;
   draft: Draft;
   updateDraft: (patch: Partial<Draft>) => void;
@@ -49,10 +52,21 @@ export function AppProvider({ children, store = kv }: { children: ReactNode; sto
   }, [repo]);
 
   const saveAppState = useCallback(
-    async (s: Omit<AppState, 'version'>) => {
-      setAppState(await repo.save(s));
+    async (s: Pick<AppState, 'pattern' | 'prefs'> & Partial<AppState>) => {
+      const { version: _v, ...rest } = s;
+      void _v;
+      setAppState(await repo.save({ ...EMPTY_EXTRAS, ...(appState ?? {}), ...rest }));
     },
-    [repo],
+    [repo, appState],
+  );
+  const updateAppState = useCallback(
+    async (patch: Partial<Omit<AppState, 'version'>>) => {
+      if (!appState) return;
+      const { version: _v, ...cur } = appState;
+      void _v;
+      setAppState(await repo.save({ ...cur, ...patch }));
+    },
+    [repo, appState],
   );
   const resetAppState = useCallback(async () => {
     await repo.clear();
@@ -63,8 +77,8 @@ export function AppProvider({ children, store = kv }: { children: ReactNode; sto
   const resetDraft = useCallback(() => setDraft(defaultDraft(toLocalDate(new Date()))), []);
 
   const value = useMemo(
-    () => ({ loading, loadError, appState, saveAppState, resetAppState, draft, updateDraft, resetDraft }),
-    [loading, loadError, appState, saveAppState, resetAppState, draft, updateDraft, resetDraft],
+    () => ({ loading, loadError, appState, saveAppState, updateAppState, resetAppState, draft, updateDraft, resetDraft }),
+    [loading, loadError, appState, saveAppState, updateAppState, resetAppState, draft, updateDraft, resetDraft],
   );
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }

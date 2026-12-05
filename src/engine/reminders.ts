@@ -18,6 +18,7 @@ export const DEFAULT_REMINDER_SETTINGS: ReminderSettings = {
   },
   sunrise: REMINDERS.defaultSunrise,
   sunset: REMINDERS.defaultSunset,
+  promptDismissed: false,
 };
 
 export const REMINDER_LABEL: Record<ReminderType, string> = {
@@ -65,7 +66,7 @@ export function buildReminders(
   if (!settings.enabled) return [];
   const from = toLocalDate(now);
   const events = buildTimeline(input, from, days + 1);
-  const { prefs, shifts, blocks } = computePlan(input, from, days + 1);
+  const { shifts, blocks } = computePlan(input, from, days + 1);
   const raw: ReminderItem[] = [];
 
   for (const e of events) {

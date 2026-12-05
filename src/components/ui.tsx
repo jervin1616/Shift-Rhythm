@@ -140,6 +140,57 @@ export function TimeStepper({ label, value, onChange }: { label: string; value: 
   );
 }
 
+export function Section({ children }: { children: ReactNode }) {
+  const c = useColors();
+  return <Text accessibilityRole="header" style={[styles.section, { color: c.text }]}>{children}</Text>;
+}
+
+export function Card({ children, label }: { children: ReactNode; label?: string }) {
+  const c = useColors();
+  return (
+    <View
+      accessible={!!label}
+      accessibilityLabel={label}
+      style={[styles.card, { backgroundColor: c.surface, borderColor: c.border }]}
+    >
+      {children}
+    </View>
+  );
+}
+
+/** On or off row. */
+export function Toggle({ label, value, onChange, detail }: { label: string; value: boolean; onChange: (v: boolean) => void; detail?: string }) {
+  return <Choice role="checkbox" label={`${label}: ${value ? 'on' : 'off'}`} detail={detail} selected={value} onPress={() => onChange(!value)} />;
+}
+
+/** 1 to 5 buttons. */
+export function Rating({ label, value, onChange, low, high }: { label: string; value: number | null; onChange: (n: number) => void; low: string; high: string }) {
+  const c = useColors();
+  return (
+    <View style={styles.group}>
+      <Label>{label}</Label>
+      <View style={styles.row}>
+        {[1, 2, 3, 4, 5].map((n) => (
+          <Pressable
+            key={n}
+            accessibilityRole="radio"
+            accessibilityLabel={`${label} ${n} of 5`}
+            aria-checked={value === n}
+            onPress={() => onChange(n)}
+            style={[styles.rate, { borderColor: value === n ? c.primary : c.border, backgroundColor: value === n ? c.primary : c.bg }]}
+          >
+            <Text style={[styles.rateText, { color: value === n ? c.onPrimary : c.text }]}>{n}</Text>
+          </Pressable>
+        ))}
+      </View>
+      <View style={styles.row}>
+        <Text style={[styles.rateHint, { color: c.muted }]}>{low}</Text>
+        <Text style={[styles.rateHint, { color: c.muted, textAlign: 'right' }]}>{high}</Text>
+      </View>
+    </View>
+  );
+}
+
 export function Notice({ children }: { children: ReactNode }) {
   const c = useColors();
   return (
@@ -172,6 +223,11 @@ const styles = StyleSheet.create({
   smallText: { fontSize: 18, fontWeight: '700' },
   value: { fontSize: 22, fontWeight: '700', minWidth: 120, textAlign: 'center', flexGrow: 2 },
   timeValue: { textAlign: 'left' },
+  section: { fontSize: 22, fontWeight: '800', marginTop: 8 },
+  card: { borderRadius: 14, borderWidth: 1, padding: 14, gap: 8 },
+  rate: { flex: 1, minHeight: 56, borderRadius: 12, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
+  rateText: { fontSize: 22, fontWeight: '800' },
+  rateHint: { flex: 1, fontSize: 14 },
   notice: { borderRadius: 12, borderWidth: 1, padding: 14 },
   noticeText: { fontSize: 16, lineHeight: 23 },
 });

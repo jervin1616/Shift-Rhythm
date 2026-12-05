@@ -81,3 +81,15 @@ export function validateDraft(d: Draft): string[] {
 export function stepDate(date: LocalDate, days: number): LocalDate {
   return addDays(date, days);
 }
+
+/** Fill the setup screens from saved data, for editing the schedule. */
+export function draftFromState(pattern: ShiftPattern, prefs: Partial<Prefs>, today: LocalDate): Draft {
+  const d = defaultDraft(today);
+  const p = { ...DEFAULT_PREFS, ...prefs };
+  const base: Draft = { ...d, commuteMin: p.commuteMin, settleMin: p.settleMin, sleepLengthMin: p.sleepLengthMin };
+  if (pattern.kind === 'fixed') return { ...base, kind: 'fixed', fixedDays: [...pattern.days], times: { ...pattern.times } };
+  if (pattern.kind === 'cycle') {
+    return { ...base, kind: 'cycle', onDays: pattern.onDays, offDays: pattern.offDays, cycleStart: pattern.startDate, times: { ...pattern.times } };
+  }
+  return { ...base, kind: 'custom', perDay: { ...pattern.perDay } };
+}

@@ -25,6 +25,7 @@ const kindsLight = {
   post_shift_snack: { bg: '#166534', fg: '#FFFFFF' },
   caffeine_cutoff: { bg: '#9F1239', fg: '#FFFFFF' },
   wind_down: { bg: '#5B21B6', fg: '#FFFFFF' },
+  task: { bg: '#0E7490', fg: '#FFFFFF' },
 } as const;
 const kindsDark = {
   sleep: { bg: '#93B4FF', fg: '#0B0F1A' },
@@ -37,6 +38,7 @@ const kindsDark = {
   post_shift_snack: { bg: '#86EFAC', fg: '#0B0F1A' },
   caffeine_cutoff: { bg: '#FDA4AF', fg: '#0B0F1A' },
   wind_down: { bg: '#C4B5FD', fg: '#0B0F1A' },
+  task: { bg: '#67E8F9', fg: '#0B0F1A' },
 } as const;
 
 export function useKindColors(): Record<keyof typeof kindsLight, KindColor> {

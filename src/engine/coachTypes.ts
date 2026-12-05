@@ -57,6 +57,8 @@ export interface ReminderSettings {
   types: Record<ReminderType, boolean>;
   sunrise: string;
   sunset: string;
+  /** The user chose 'Not now' on the Now tab prompt. */
+  promptDismissed: boolean;
 }
 
 export interface ReminderItem {

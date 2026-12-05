@@ -29,7 +29,16 @@ export default function Today() {
   );
   const today = toLocalDate(now);
   const isToday = viewDate === today;
-  const dayEvents = useMemo(() => (input ? eventsOverlappingDay(input, viewDate) : []), [input, viewDate]);
+  const dayEvents = useMemo(() => {
+    if (!input || !appState) return [];
+    const tasks = appState.tasks
+      .filter((t) => t.scheduledAt && !t.done && toLocalDate(new Date(t.scheduledAt)) === viewDate)
+      .map((t) => {
+        const start = new Date(t.scheduledAt as string);
+        return { kind: 'task' as const, start, end: new Date(start.getTime() + (t.durationMin ?? 60) * 60000), label: t.title };
+      });
+    return [...eventsOverlappingDay(input, viewDate), ...tasks];
+  }, [input, appState, viewDate]);
   const upcoming = useMemo(
     () => (input ? nextSleep(buildTimeline(input, addCalendarDays(today, -1), 5), now) : null),
     [input, today, now],

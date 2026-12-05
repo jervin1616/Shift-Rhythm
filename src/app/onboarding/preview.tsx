@@ -9,7 +9,7 @@ import { useApp } from '../../state/AppProvider';
 // Phase 7 inserts the paywall between this screen and the home screen.
 export default function Preview() {
   const router = useRouter();
-  const { draft, saveAppState, resetDraft } = useApp();
+  const { draft, saveAppState, resetDraft, appState } = useApp();
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const pattern = draftToPattern(draft);
@@ -19,7 +19,7 @@ export default function Preview() {
     setSaving(true);
     setError(null);
     try {
-      await saveAppState({ pattern, prefs });
+      await saveAppState({ pattern, prefs: { ...(appState?.prefs ?? {}), ...prefs } });
       resetDraft();
       router.replace('/');
     } catch {
