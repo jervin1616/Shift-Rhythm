@@ -18,4 +18,4 @@ export { resolveSuggestion, suggestChange } from './adapt';
 export { weeklySummary } from './summary';
 export type { WeeklySummary } from './summary';
 export { DEFAULT_REMINDER_SETTINGS, REMINDER_LABEL, buildReminders } from './reminders';
-export { candidateSlots, starterTasks, suggestSlot } from './tasks';
+export { candidateSlots, starterTasks, suggestAll, suggestSlot } from './tasks';

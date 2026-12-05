@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { TASKS, formatDuration, starterTasks, suggestSlot, toLocalDate } from '../engine';
+import { TASKS, formatDuration, starterTasks, suggestAll, toLocalDate } from '../engine';
 import type { Task } from '../engine';
 import { formatDateShort, formatTime } from '../format/plan';
 import { useApp } from '../state/AppProvider';
@@ -33,6 +33,7 @@ export function TasksPanel() {
     setTitle('');
   };
 
+  const suggestions = suggestAll(input, tasks, now);
   const open = tasks.filter((t) => !t.done);
   const done = tasks.filter((t) => t.done);
 
@@ -47,7 +48,7 @@ export function TasksPanel() {
       ) : null}
 
       {open.map((t) => {
-        const suggested = t.scheduledAt ? null : suggestSlot(input, t, tasks, now);
+        const suggested = t.scheduledAt ? null : suggestions[t.id] ?? null;
         const len = t.durationMin ? formatDuration(t.durationMin) : 'no set length';
         return (
           <Card key={t.id} label={`${t.title}, ${len}. ${t.scheduledAt ? `Planned ${when(new Date(t.scheduledAt))}` : suggested ? `Suggested ${when(suggested)}` : 'No time found'}`}>

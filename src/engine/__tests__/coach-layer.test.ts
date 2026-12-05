@@ -1,6 +1,6 @@
 import {
   buildReminders, buildTimeline, DEFAULT_REMINDER_SETTINGS, makeCheckIn, pendingCheckIn, resolveSuggestion,
-  resolvePrefs, starterTasks, suggestChange, suggestSlot, weeklySummary, candidateSlots,
+  resolvePrefs, starterTasks, suggestAll, suggestChange, suggestSlot, weeklySummary, candidateSlots,
 } from '..';
 import type { CheckIn, Suggestion } from '..';
 import { NIGHTS_MON_FRI, fmt, of } from '../test-helpers';
@@ -211,5 +211,35 @@ describe('fall-asleep time in check-ins', () => {
     const p = pendingCheckIn(input, now, [])!;
     const row = makeCheckIn(p, now, p.plannedWake, 4, 4, 'yes', new Date(2026, 0, 6, 11, 0));
     expect(fmt(new Date(row.actualSleepStart as string))).toBe('2026-01-06 11:00');
+  });
+});
+
+describe('suggestions across several tasks', () => {
+  const now = new Date(2026, 0, 10, 12, 0);
+  const sug = suggestAll(input, starterTasks(), now);
+  const times = Object.values(sug).filter((d): d is Date => d !== null);
+
+  test('every starter task gets a different time', () => {
+    expect(times).toHaveLength(5);
+    expect(new Set(times.map((d) => d.getTime())).size).toBe(5);
+  });
+  test('no overlaps, at most 2 per day, never on a shift-start day', () => {
+    const tasks = starterTasks();
+    const spans = tasks.map((t) => {
+      const s = (sug[t.id] as Date).getTime();
+      return [s, s + (t.durationMin ?? 60) * 60000] as const;
+    }).sort((a, b) => a[0] - b[0]);
+    for (let i = 1; i < spans.length; i++) expect(spans[i - 1][1]).toBeLessThanOrEqual(spans[i][0]);
+    const perDay = new Map<string, number>();
+    times.forEach((d) => perDay.set(fmt(d).slice(0, 10), (perDay.get(fmt(d).slice(0, 10)) ?? 0) + 1));
+    expect(Math.max(...perDay.values())).toBeLessThanOrEqual(2);
+    expect(times.every((d) => d.getDay() === 6 || d.getDay() === 0)).toBe(true);
+  });
+  test('an accepted task is respected', () => {
+    const tasks = starterTasks();
+    tasks[0] = { ...tasks[0], scheduledAt: (sug[tasks[0].id] as Date).toISOString() };
+    const again = suggestAll(input, tasks, now);
+    expect(again[tasks[0].id]).toBeUndefined();
+    expect(Object.values(again).every((d) => d && d.getTime() !== (sug[tasks[0].id] as Date).getTime())).toBe(true);
   });
 });

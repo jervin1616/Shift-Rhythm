@@ -102,6 +102,11 @@ export const TASKS = {
   padMin: 15,
   horizonDays: 14,
   maxCandidates: 10,
+  /** Tasks are only suggested between these clock times (errands and calls happen in these hours). */
+  windowStart: '08:00',
+  windowEnd: '22:00',
+  /** Suggestions put at most this many tasks on one day. */
+  maxPerDay: 2,
   roundMin: 15,
   starter: [
     { title: 'Sleep-schedule prep', durationMin: 30 },

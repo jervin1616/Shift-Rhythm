@@ -1,5 +1,5 @@
 import { TASKS } from './config';
-import { addDays, atMinutes, toLocalDate } from './dates';
+import { addDays, atMinutes, parseClock, toLocalDate } from './dates';
 import type { Task } from './coachTypes';
 import { computePlan, leaveTime } from './plan';
 import type { PlanInput } from './types';
@@ -39,8 +39,8 @@ export function candidateSlots(input: PlanInput, task: Task, tasks: Task[], now:
   for (let i = 0; i < TASKS.horizonDays && out.length < TASKS.maxCandidates; i++) {
     const date = addDays(today, i);
     if (shiftDates.has(date)) continue;
-    const dayStart = Math.max(atMinutes(date, 0).getTime(), now.getTime() + roundMs);
-    const dayEnd = atMinutes(addDays(date, 1), 0).getTime();
+    const dayStart = Math.max(atMinutes(date, parseClock(TASKS.windowStart)).getTime(), now.getTime() + roundMs);
+    const dayEnd = atMinutes(date, parseClock(TASKS.windowEnd)).getTime();
     let cursor = Math.ceil(dayStart / roundMs) * roundMs;
     let found: number | null = null;
     for (const r of busy) {
@@ -63,6 +63,33 @@ export function suggestSlot(input: PlanInput, task: Task, tasks: Task[], now: Da
   const slots = candidateSlots(input, task, tasks, now);
   if (slots.length === 0) return null;
   return slots[task.skipCount % slots.length];
+}
+
+/**
+ * Suggested start for every unscheduled task, one after another, so no two tasks
+ * get the same time and a day gets at most TASKS.maxPerDay suggestions.
+ */
+export function suggestAll(input: PlanInput, tasks: Task[], now: Date): Record<string, Date | null> {
+  const out: Record<string, Date | null> = {};
+  const placed: Task[] = tasks.filter((t) => t.scheduledAt && !t.done);
+  const perDay = new Map<string, number>();
+  for (const t of placed) {
+    const day = toLocalDate(new Date(t.scheduledAt as string));
+    perDay.set(day, (perDay.get(day) ?? 0) + 1);
+  }
+  for (const t of tasks.filter((x) => !x.done && !x.scheduledAt)) {
+    const cands = candidateSlots(input, t, placed, now);
+    const roomy = cands.filter((d) => (perDay.get(toLocalDate(d)) ?? 0) < TASKS.maxPerDay);
+    const list = roomy.length ? roomy : cands;
+    const pick = list.length ? list[t.skipCount % list.length] : null;
+    out[t.id] = pick;
+    if (pick) {
+      placed.push({ ...t, scheduledAt: pick.toISOString() });
+      const day = toLocalDate(pick);
+      perDay.set(day, (perDay.get(day) ?? 0) + 1);
+    }
+  }
+  return out;
 }
 
 export function starterTasks(): Task[] {
